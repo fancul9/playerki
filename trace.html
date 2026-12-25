@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PLAYERKI — Pro Contour Tracer</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; background: #050814; color: #f1f2fa;
+      font-family: "Segoe UI", sans-serif; overflow: hidden; user-select: none;
+    }
+    .bar {
+      position: relative; z-index: 10;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 8px 12px; background: #0e1328; border-bottom: 2px solid #000;
+    }
+    .bar button {
+      padding: 6px 11px; font-weight: 700; font-size: 13px; color: #e9e6ff;
+      background: #1a2142; border: 2px solid #000; border-radius: 4px; cursor: pointer;
+    }
+    .bar button:hover { background: #3b4680; }
+    .bar button.active { background: #8a4fd6; color: #fff; }
+    .bar button.mode-on { background: #2fa8ff; color: #050814; }
+    .bar button.copy { background: #2d9e4d; color: #fff; margin-left: auto; }
+    .bar button.danger { background: #9e2d3b; color: #fff; }
+    .sep { width: 2px; height: 22px; background: #2a335c; margin: 0 2px; }
+    .hint { font-size: 12px; color: #9aa3c8; padding: 0 4px; }
+
+    .viewport {
+      position: relative; width: 100%; height: calc(100vh - 50px);
+      overflow: hidden; background: #040610; cursor: crosshair;
+    }
+    .viewport.panning { cursor: grabbing !important; }
+    .viewport.space-ready { cursor: grab !important; }
+
+    .stage {
+      position: absolute; left: 0; top: 0;
+      width: 1000px; height: 563px;
+      transform-origin: 0 0;
+      will-change: transform;
+      box-shadow: 0 0 0 2px #000;
+    }
+    .stage img { display: block; width: 100%; height: 100%; pointer-events: none; image-rendering: auto; }
+    .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+    polygon.other {
+      fill: rgba(59, 123, 216, 0.08);
+      stroke: rgba(255, 255, 255, 0.25);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+    polygon.current, polyline.live {
+      fill: rgba(138, 79, 214, 0.2);
+      stroke: #fff;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 0 5px #8a4fd6);
+      pointer-events: none;
+    }
+    polyline.live { fill: none; stroke: #4dff9a; }
+    circle.pt { fill: #ffd84d; stroke: #000; stroke-width: 1.4; vector-effect: non-scaling-stroke; cursor: grab; }
+    circle.pt:hover { fill: #ff4d7a; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div id="charButtons" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+    <div class="sep"></div>
+    <button id="modeDrawBtn" class="mode-on" type="button">✏ Draw (Lasso)</button>
+    <button id="modeEditBtn" type="button">● Edit Dots</button>
+    <div class="sep"></div>
+    <button id="undoBtn" type="button">Undo</button>
+    <button id="clearBtn" class="danger" type="button">Clear</button>
+    <button id="zoomFitBtn" type="button">Fit (0)</button>
+    <span id="zoomLabel" class="hint">100%</span>
+    <span class="hint">Wheel: zoom to cursor • Space+Drag / Middle-click: pan • Hold Left-click: draw</span>
+    <button id="copyBtn" class="copy" type="button">Copy All Points</button>
+  </div>
+
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+      <img src="./back.jpg" alt="back">
+      <svg id="svg" viewBox="0 0 1000 563"></svg>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL = {
+      jonta: "24,276 38,276 48,294 42,302 46,316 46,368 40,422 12,422 6,368 10,320 18,302 12,294",
+      hon: "80,232 82,200 98,178 122,168 138,154 146,172 156,156 176,180 188,208 186,240 190,260 184,282 170,298 174,344 160,424 136,444 128,440 128,396 136,336 116,366 94,422 90,438 66,434 72,412 46,404 32,392 52,332 78,256",
+      mevar: "218,266 232,286 245,262 255,294 282,314 298,336 294,396 274,488 264,526 214,528 200,514 198,482 182,528 116,528 124,512 144,496 84,502 122,456 146,412 160,368 174,336 200,316 214,304",
+      ataraxia: "262,188 296,192 324,210 324,174 338,194 350,166 362,200 376,212 396,228 404,272 418,344 404,420 350,480 342,526 284,530 294,514 304,494 304,418 300,340 304,304 278,282 260,266 290,212",
+      fancul: "484,118 496,140 510,118 520,162 546,202 564,274 602,346 630,414 648,534 618,526 612,534 554,534 544,486 526,404 504,342 484,398 454,490 436,534 372,536 382,514 352,534 374,456 408,366 426,306 416,262 422,224 442,194 472,180 476,152",
+      gibson: "608,152 624,128 638,144 652,128 656,160 658,186 684,206 698,264 688,304 702,390 714,524 712,528 656,528 652,486 646,394 636,356 618,496 602,518 566,386 564,240 578,198 610,182",
+      abrikos: "696,326 706,308 722,314 728,330 728,276 748,286 756,266 776,294 802,324 854,344 864,376 854,424 880,444 844,448 818,422 794,424 796,482 820,528 774,528 764,486 744,434 712,436 706,376 696,342",
+      evlscrm: "864,212 874,224 886,206 896,246 926,266 934,312 956,392 966,434 948,442 940,464 924,462 912,412 894,366 894,448 874,450 870,396 856,322 850,296 858,276 864,258",
+      dolkipopki: "926,456 944,442 962,440 988,444 988,458 984,522 958,528 938,526 928,470"
+    };
+
+    const NAMES = Object.keys(INITIAL);
+    const shapes = {};
+    const history = {};
+    NAMES.forEach((k) => {
+      shapes[k] = INITIAL[k].split(" ").map((p) => p.split(",").map(Number));
+      history[k] = [];
+    });
+
+    let active = "fancul";
+    let mode = "draw"; // "draw" | "edit"
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let spaceDown = false;
+    let isPanning = false;
+    let panStart = { x: 0, y: 0, px: 0, py: 0 };
+    let isDrawing = false;
+    let liveStroke = [];
+    let draggingIndex = null;
+
+    const viewport = document.getElementById("viewport");
+    const stage = document.getElementById("stage");
+    const svg = document.getElementById("svg");
+    const charButtons = document.getElementById("charButtons");
+    const zoomLabel = document.getElementById("zoomLabel");
+    const copyBtn = document.getElementById("copyBtn");
+    const modeDrawBtn = document.getElementById("modeDrawBtn");
+    const modeEditBtn = document.getElementById("modeEditBtn");
+
+    function updateTransform() {
+      stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function fitToScreen() {
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      scale = Math.min((vw - 32) / 1000, (vh - 32) / 563);
+      panX = (vw - 1000 * scale) / 2;
+      panY = (vh - 563 * scale) / 2;
+      updateTransform();
+      renderSvg();
+    }
+
+    function pushHistory(name) {
+      history[name].push(shapes[name].map((p) => [...p]));
+      if (history[name].length > 30) history[name].shift();
+    }
+
+    function clientToSvg(clientX, clientY) {
+      const rect = viewport.getBoundingClientRect();
+      const x = (clientX - rect.left - panX) / scale;
+      const y = (clientY - rect.top - panY) / scale;
+      return [
+        Math.max(0, Math.min(1000, Math.round(x * 10) / 10)),
+        Math.max(0, Math.min(563, Math.round(y * 10) / 10))
+      ];
+    }
+
+    // Ramer-Douglas-Peucker simplification for crisp, lightweight SVG polygons
+    function simplifyPoints(pts, eps) {
+      if (pts.length <= 3) return pts;
+      let dmax = 0, idx = 0;
+      const [x1, y1] = pts[0];
+      const [x2, y2] = pts[pts.length - 1];
+      const dx = x2 - x1, dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [px, py] = pts[i];
+        let d;
+        if (lenSq === 0) {
+          d = Math.hypot(px - x1, py - y1);
+        } else {
+          const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+          d = Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        }
+        if (d > dmax) { dmax = d; idx = i; }
+      }
+      if (dmax > eps) {
+        const left = simplifyPoints(pts.slice(0, idx + 1), eps);
+        const right = simplifyPoints(pts.slice(idx), eps);
+        return left.slice(0, -1).concat(right);
+      }
+      return [pts[0], pts[pts.length - 1]];
+    }
+
+    function setMode(next) {
+      mode = next;
+      modeDrawBtn.classList.toggle("mode-on", mode === "draw");
+      modeEditBtn.classList.toggle("mode-on", mode === "edit");
+      renderSvg();
+    }
+
+    function renderButtons() {
+      charButtons.innerHTML = "";
+      NAMES.forEach((name) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = name.toUpperCase();
+        if (name === active) btn.className = "active";
+        btn.onclick = () => { active = name; renderButtons(); renderSvg(); };
+        charButtons.appendChild(btn);
+      });
+    }
+
+    function renderSvg() {
+      svg.innerHTML = "";
+      NAMES.forEach((name) => {
+        if (name === active) return;
+        const pts = shapes[name];
+        if (pts.length < 2) return;
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        poly.setAttribute("class", "other");
+        poly.setAttribute("points", pts.map((p) => p.join(",")).join(" "));
+        svg.appendChild(poly);
+      });
+
+      const cur = shapes[active];
+      if (cur.length >= 2) {
+        const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        poly.setAttribute("class", "current");
+        poly.setAttribute("points", cur.map((p) => p.join(",")).join(" "));
+        svg.appendChild(poly);
+      }
+
+      if (isDrawing && liveStroke.length >= 2) {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("class", "live");
+        line.setAttribute("points", liveStroke.map((p) => p.join(",")).join(" "));
+        svg.appendChild(line);
+      }
+
+      if (mode === "edit") {
+        cur.forEach(([x, y], idx) => {
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("class", "pt");
+          c.setAttribute("cx", x);
+          c.setAttribute("cy", y);
+          c.setAttribute("r", Math.max(1.5, 4.5 / scale));
+          c.addEventListener("mousedown", (e) => {
+            if (e.button === 0 && !spaceDown) {
+              e.stopPropagation();
+              pushHistory(active);
+              draggingIndex = idx;
+            }
+          });
+          c.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            pushHistory(active);
+            shapes[active].splice(idx, 1);
+            renderSvg();
+          });
+          svg.appendChild(c);
+        });
+      }
+    }
+
+    // Smooth cursor-centered wheel zoom (0.5x to 8x!)
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+      const nextScale = Math.max(0.45, Math.min(8, scale * factor));
+      panX = mx - ((mx - panX) / scale) * nextScale;
+      panY = my - ((my - panY) / scale) * nextScale;
+      scale = nextScale;
+      updateTransform();
+      if (mode === "edit") renderSvg();
+    }, { passive: false });
+
+    viewport.addEventListener("mousedown", (e) => {
+      if (e.button === 1 || (e.button === 0 && spaceDown)) {
+        e.preventDefault();
+        isPanning = true;
+        viewport.classList.add("panning");
+        panStart = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+        return;
+      }
+
+      if (e.button !== 0) return;
+
+      if (mode === "draw") {
+        isDrawing = true;
+        liveStroke = [clientToSvg(e.clientX, e.clientY)];
+        renderSvg();
+      } else if (mode === "edit" && draggingIndex === null) {
+        pushHistory(active);
+        shapes[active].push(clientToSvg(e.clientX, e.clientY));
+        renderSvg();
+      }
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (isPanning) {
+        panX = panStart.px + (e.clientX - panStart.x);
+        panY = panStart.py + (e.clientY - panStart.y);
+        updateTransform();
+        return;
+      }
+
+      if (isDrawing) {
+        const pt = clientToSvg(e.clientX, e.clientY);
+        const last = liveStroke[liveStroke.length - 1];
+        if (!last || Math.hypot(pt[0] - last[0], pt[1] - last[1]) >= Math.max(1.2, 3 / scale)) {
+          liveStroke.push(pt);
+          renderSvg();
+        }
+        return;
+      }
+
+      if (draggingIndex !== null) {
+        shapes[active][draggingIndex] = clientToSvg(e.clientX, e.clientY);
+        renderSvg();
+      }
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (isPanning) {
+        isPanning = false;
+        viewport.classList.remove("panning");
+      }
+      if (isDrawing) {
+        isDrawing = false;
+        if (liveStroke.length >= 4) {
+          pushHistory(active);
+          const simplified = simplifyPoints(liveStroke, 1.1).map(([x, y]) => [Math.round(x), Math.round(y)]);
+          shapes[active] = simplified;
+        }
+        liveStroke = [];
+        renderSvg();
+      }
+      draggingIndex = null;
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !spaceDown) {
+        e.preventDefault();
+        spaceDown = true;
+        viewport.classList.add("space-ready");
+      }
+      if ((e.ctrlKey && e.key.toLowerCase() === "z") || e.key === "Backspace") {
+        e.preventDefault();
+        if (history[active].length) {
+          shapes[active] = history[active].pop();
+          renderSvg();
+        }
+      }
+      if (e.key === "0") {
+        fitToScreen();
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.code === "Space") {
+        spaceDown = false;
+        viewport.classList.remove("space-ready");
+      }
+    });
+
+    modeDrawBtn.onclick = () => setMode("draw");
+    modeEditBtn.onclick = () => setMode("edit");
+    document.getElementById("undoBtn").onclick = () => {
+      if (history[active].length) { shapes[active] = history[active].pop(); renderSvg(); }
+    };
+    document.getElementById("clearBtn").onclick = () => {
+      pushHistory(active);
+      shapes[active] = [];
+      renderSvg();
+    };
+    document.getElementById("zoomFitBtn").onclick = fitToScreen;
+
+    copyBtn.onclick = async () => {
+      const out = {};
+      NAMES.forEach((k) => { out[k] = shapes[k].map((p) => p.join(",")).join(" "); });
+      await navigator.clipboard.writeText(JSON.stringify(out, null, 2));
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy All Points"; }, 1800);
+    };
+
+    window.addEventListener("resize", fitToScreen);
+    renderButtons();
+    fitToScreen();
+  </script>
+</body>
+</html>

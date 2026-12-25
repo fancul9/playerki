@@ -1,88 +1,218 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en" class="is-home">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dota 2 Captains Mode Draft Helper</title>
+  <title>PLAYERKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="is-home">
+  
   <div class="app-shell">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">Dota 2 Draft Helper</p>
-        <h1>Captains Mode</h1>
-      </div>
+      <button id="brandHomeBtn" class="brand" type="button" aria-label="Go to home">
+        <div class="crop crop--logo"><img src="./batman.jpg" alt=""></div>
+        <h1>PLAYERKI</h1>
+      </button>
+      <nav class="tabs">
+        <button id="draftsTabBtn" class="tab" type="button">Drafts</button>
+      </nav>
     </header>
 
-    <main class="layout">
-      <section class="workspace">
-        <section class="status-strip">
-          <article class="timer-card timer-card--current">
-            <span class="timer-card__label">Current action</span>
-            <strong id="currentActionLabel">Radiant ban</strong>
-            <span id="currentActionHint" class="timer-card__hint">Opening ban phase</span>
-          </article>
-          <article class="timer-card timer-card--main">
-            <span class="timer-card__label">Main clock</span>
-            <strong id="mainClock">00:15</strong>
-            <span id="clockModeLabel" class="timer-card__hint">Main time</span>
-          </article>
-          <article class="timer-card timer-card--radiant">
-            <span class="timer-card__label">Radiant reserve</span>
-            <strong id="radiantReserve">02:10</strong>
-            <span class="timer-card__hint">Shared bonus time</span>
-          </article>
-          <article class="timer-card timer-card--dire">
-            <span class="timer-card__label">Dire reserve</span>
-            <strong id="direReserve">02:10</strong>
-            <span class="timer-card__hint">Shared bonus time</span>
-          </article>
-        </section>
-
-        <section class="pool-panel">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">Hero pool</p>
-              <h2>Heroes</h2>
-            </div>
-            <div class="pool-tools">
-              <div class="actions">
-                <button id="pauseBtn" class="ghost-button" type="button">Pause</button>
-                <button id="undoBtn" class="ghost-button" type="button">Undo</button>
-                <button id="resetBtn" class="ghost-button" type="button">Reset</button>
-              </div>
-            </div>
+    <main id="draftsView" class="drafts">
+      <section class="matchbar">
+        <div class="player player--you">
+          <div class="crop crop--avatar"><img src="./batman.jpg" alt="Your avatar"></div>
+          <div class="player__info">
+            <span class="player__tag">Radiant</span>
+            <strong class="player__nick">Igroki_Batman</strong>
           </div>
+        </div>
 
-          <div id="heroGroups" class="hero-groups" aria-live="polite"></div>
-        </section>
+        <div class="clock">
+          <strong id="currentActionLabel" class="clock__action">Dire ban</strong>
+          <strong id="mainClock" class="clock__time">00:15</strong>
+          <span id="clockModeLabel" class="clock__mode">Main time</span>
+          <div class="clock__reserves">
+            <span class="reserve reserve--radiant">R <b id="radiantReserve">02:10</b></span>
+            <span id="currentActionHint" class="clock__hint">Opening ban phase</span>
+            <span class="reserve reserve--dire">D <b id="direReserve">02:10</b></span>
+          </div>
+        </div>
+
+        <div class="player player--opponent">
+          <div class="player__info player__info--right">
+            <span class="player__tag">Dire</span>
+            <strong class="player__nick" id="opponentNick">Waiting for opponent...</strong>
+          </div>
+          <div class="crop crop--avatar crop--empty"><span>?</span></div>
+        </div>
       </section>
 
-      <aside class="sidebar">
-        <section class="draft-panel">
-          <div class="draft-panel__head">
-            <span class="draft-panel__team draft-panel__team--radiant">Сяйво</span>
-            <span class="draft-panel__team draft-panel__team--dire">Пітьма</span>
-          </div>
-
-          <div id="draftLadder" class="draft-ladder" aria-live="polite"></div>
-
-          <div class="draft-panel__footer">
-            <div class="draft-selected">
-              <div id="selectedHeroPreview" class="draft-selected__preview"></div>
-              <div class="draft-selected__body">
-                <span id="selectedHeroState" class="draft-selected__state">Choose a hero</span>
-                <strong id="selectedHeroName" class="draft-selected__name">No hero selected</strong>
-                <span id="selectedHeroMeta" class="draft-selected__meta">Виберіть героя зліва, потім підтвердіть хід тут.</span>
-              </div>
+      <div class="layout">
+        <section class="pool-panel">
+          <div class="panel-head">
+            <h2>Heroes</h2>
+            <div class="actions">
+              <button id="pauseBtn" class="ghost-button ghost-button--start" type="button">Start</button>
+              <button id="undoBtn" class="ghost-button" type="button">Undo</button>
+              <button id="resetBtn" class="ghost-button" type="button">Reset</button>
             </div>
-            <button id="confirmActionBtn" class="draft-confirm" type="button">Confirm action</button>
+          </div>
+          <div id="heroGroups" class="hero-groups" aria-live="polite"></div>
+          <div id="searchOverlay" class="search-overlay" aria-live="polite" aria-hidden="true">
+            <span id="searchOverlayText" class="search-overlay__text"></span>
           </div>
         </section>
-      </aside>
+
+        <aside class="sidebar">
+          <section class="draft-panel">
+            <div class="draft-panel__head">
+              <span class="draft-panel__team draft-panel__team--radiant">Radiant</span>
+              <span class="draft-panel__team draft-panel__team--dire">Dire</span>
+            </div>
+
+            <div id="draftLadder" class="draft-ladder" aria-live="polite"></div>
+
+            <button id="confirmActionBtn" class="draft-confirm" type="button">
+              <span id="confirmName" class="draft-confirm__name">SELECT A HERO</span>
+              <span id="confirmAction" class="draft-confirm__action"></span>
+            </button>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <main id="homeView" class="home-view" aria-hidden="true">
+      <section class="home-hero">
+        <img class="home-hero__img" src="./back.jpg" alt="PLAYERKI Squad">
+        <div class="home-hero__tint" aria-hidden="true"></div>
+        <svg class="home-hero__map" viewBox="0 0 1000 563" preserveAspectRatio="xMidYMid slice" aria-label="Select a squad member">
+          <g class="batman-zone batman-zone--moon" id="moonVideoTrigger" tabindex="0" role="button" aria-label="Play random tournament clip">
+            <circle class="batman-zone__shape" cx="808" cy="112" r="64" />
+            <text class="batman-zone__label" x="808" y="38" text-anchor="middle">HIGHLIGHTS</text>
+          </g>
+          <g class="batman-zone batman-zone--decor" aria-label="Jonta">
+            <polygon class="batman-zone__shape" points="1,357 7,355 11,351 12,347 7,344 15,343 19,333 26,337 33,337 34,348 42,351 37,355 35,355 34,355 33,356 33,357 37,368 31,384 37,406 32,414 33,416 33,417 31,422 33,427 0,424 1,369 0,357" />
+            <text class="batman-zone__label" x="26" y="322" text-anchor="middle">JONTA</text>
+          </g>
+          <g class="batman-zone" data-player="hon" tabindex="0" role="button" aria-label="Hon profile">
+            <polygon class="batman-zone__shape" points="71.5,421.5 66.3,428.5 65.8,434.5 90.8,436.4 91.2,423 96,417.3 94.1,412.9 98.8,408.6 98.5,401 103.5,400.7 107.1,402.5 110.7,407.1 112.5,413.6 117.9,409.7 123.6,405 130.1,403.5 132.3,406.4 129.4,410.4 130.1,415.8 131.9,417.6 130.5,420.5 130.1,428 131.6,430.9 129,435.9 129,441 140.2,426.2 149.6,405.3 162.5,367.9 161.1,361.8 164.7,357.8 174.4,347.1 170.2,293 179.5,289.2 183.8,284.1 185.9,279.4 187.2,275.6 185.9,271.7 190.6,265 187.2,255.2 184.2,250.9 186.3,242.9 189.3,221.2 185.9,206.8 179.9,194.9 172.7,186 159.6,176.2 158.3,160.9 154.5,172.4 146.7,170.4 141.5,170.6 141.5,157.8 134.6,170 116.8,171.9 102.9,179.1 87.7,192.7 81.7,202.5 77.1,225.5 79.2,238.3 84.3,250.9 79.3,268.6 69.9,296.6 56.1,328.6 43.2,350.9 30.5,382.9 37.3,406.1 45.2,425.6 47.4,392.1 54.3,389.3 61.2,393.1 66.1,407.8 70.8,401.4 74.7,408.1 70.1,411" />
+            <text class="batman-zone__label" x="144" y="142" text-anchor="middle">HON</text>
+          </g>
+          <g class="batman-zone" data-player="evlscrm" tabindex="0" role="button" aria-label="Evlscrm profile">
+            <polygon class="batman-zone__shape" points="848.4,304.5 851.9,306.7 849.8,299.3 850.7,290.7 856.8,281.8 858.8,279.8 857.7,276.8 862,275.6 862.7,272.2 865.4,271 869.4,265.5 872.4,265.5 875.5,262.8 872.9,258 864.9,260.6 858,263.3 854.9,260.6 856.9,255.7 862.7,254.6 867.9,252.7 864.8,246.8 862.9,241.1 863.9,237.2 862.8,227.1 863.2,218.1 864,213 869.4,223.7 874.8,221 883,220.5 884.2,208.6 888.9,216.7 893,228.3 894,234.6 896,239.5 895.2,245.7 897.2,256.3 900.9,255.6 906.4,256.2 912.8,257.5 916.8,260.2 922,263.2 925.9,266.2 929.7,278.1 931.8,284.5 931.4,289.7 934.3,302.8 939.1,320 949.3,351.7 962,395.5 967.4,421 957.4,440.1 953.9,447 951,422.2 944.7,426.2 941.3,434.2 944.4,441.6 941.4,446.9 941.3,450.9 934.7,454.4 925.4,458.2 922.6,455.2 923.5,451.6 922.6,447.2 919.2,444.6 921.3,440.5 919.2,435.4 919,429.8 914.8,430.7 909.9,438.2 901.1,430 896.5,428.3 895,436.8 896.7,442.2 896.2,447.9 898.3,452.1 895.8,455.1 879.8,451.3 878.4,443.6 874.8,439.5 876.2,433 873.6,413.2 873.7,407.1 872.2,402 868.7,376.3 863.1,362.2 860.2,350.7 856.7,347.2 859.8,334.7 860.8,325.6 857.1,324 853,321.7 850.5,318.4 849,312.6 849.7,309.3" />
+            <text class="batman-zone__label" x="878" y="194" text-anchor="middle">EVLSCRM</text>
+          </g>
+          <g class="batman-zone" data-player="ataraxia" tabindex="0" role="button" aria-label="Ataraxia profile">
+            <polygon class="batman-zone__shape" points="263.6,192.4 276.8,188.7 290.9,190.6 300.7,193.4 306.4,195.7 309.7,197.1 312.5,201.8 318.1,209.4 323.3,221.6 311.1,209.8 306.4,216.9 298.4,232.4 289.9,244.1 291.9,250.7 288.7,256.7 288,263 293.1,270.8 300.1,274.7 304.3,270.1 304,265.7 310.6,257.5 314.4,243.2 322.4,235.4 329.9,231.3 333.3,228.6 336.2,229.1 337,225.2 334.1,221.8 330.7,217.5 328,209.7 325.6,204.1 326.8,198.8 325.1,189.6 324.4,179.4 325.8,171.4 331.6,186.9 338.9,182.6 348.8,180.9 346.2,163.7 355.1,177.2 363.1,197.6 365.3,194.9 369.2,193.7 372.8,194.4 375.3,197.4 373.3,201.5 370.9,204.9 367.5,206.3 365.3,210 367.5,214.6 372.1,215.3 380.8,214.1 386.9,218.9 392.2,220.1 396.1,225 403.1,246.1 407.2,279 410.4,305.9 418.2,342.5 399.2,404.6 374.2,460.8 365.9,481.9 361.2,480.2 357.1,485.6 357.2,491.3 346.3,484.5 341.2,487.9 338.3,494.5 341.5,499.6 339.5,505.4 340,511.4 337.8,512.2 339.5,519.7 340.6,526.2 326.9,527.7 304.9,529.1 284.9,528.8 282.8,525.1 284.6,522.5 288,517.9 298.3,516.2 303.2,510.2 294.6,501.9 280.3,511.4 276,507.9 287.3,428.4 296.5,365.5 303.7,320.9 301.3,318.9 302.5,312.2 304.1,305.8 306.9,301.8 310.8,301 310.4,297 314.8,291.8 315,288.3 300.8,301.1 290.1,294.3 277.4,274 273.7,267.6 266.9,273.8 260,276.6 261,268.4 263.6,266.5 260,263.4 260.8,261.1 264,262.7 267.6,260.6 266.2,254 268.8,252.2 269,248.4 271.3,248.1 271.1,244.2 274.6,243.9 275.3,240.4 277.7,238.8 281.2,240.2 285,235.9 293.9,225.3 299.3,209.8 298.8,203.3 294.3,201.2 292.2,198.6 287.1,198.6 284.3,197.4 281.2,196.7 278.8,196.9 276,195.5 272.7,195" />
+            <text class="batman-zone__label" x="340" y="154" text-anchor="middle">ATARAXIA</text>
+          </g>
+          <g class="batman-zone" data-player="gibson" tabindex="0" role="button" aria-label="Gibson profile">
+            <polygon class="batman-zone__shape" points="583.6,191.7 589.4,191.7 594,188 600.3,189 605.7,186.1 610.8,186.6 613,183.2 614.2,177.6 611.5,174.2 607.9,171.8 606.4,164.3 610,155.8 613.2,146.8 616.6,140.1 621.7,137.4 627,126 628,135.5 634.8,136.4 644.7,138.1 646.6,140.1 652,131.6 653.2,143.7 652.9,153.9 654.1,161.4 656.8,163.6 658,171.3 653.2,176.9 658.8,176.9 666.5,178.6 668.9,180.5 666.3,185.4 660.7,184.7 650.8,185.4 647.6,184.2 644.5,189 644.9,192.7 651.2,192.9 653.2,196.5 659.2,195.8 661.2,199.4 666.8,199.9 667.7,203.3 676.9,208.6 684.2,218.5 685.2,226 692.5,235.5 697.1,248.7 698.5,262.3 694.3,269.7 685.2,271.3 683.5,280.7 687.8,310.6 699.9,389 704.1,414 709.7,444.4 713.7,464.7 714.8,480.5 709,509.6 704.6,487 694.8,478.5 686.4,481.2 683.4,488 688.1,494.7 689.1,503.8 694.2,508.9 703.3,515.3 709,516.3 713.4,523.7 706.7,526.4 685.4,528.1 671.9,526.1 660.1,525.8 657.1,525.1 657.2,517.2 657.3,512.6 653.8,512.9 655.1,505.4 652.9,500.9 655,500.3 652.2,487.5 657,483.5 642.3,478.6 636.8,487.5 614.9,430.8 590.8,378.1 619,415.7 627.9,417.1 637,405 598.2,328.3 585.4,302.8 583.4,287.9 576.2,292.5 577.1,273.6 571.3,278.5 562.6,252 568.9,219.3 570.6,210.1 576.4,200.9" />
+            <text class="batman-zone__label" x="638" y="114" text-anchor="middle">GIBSON</text>
+          </g>
+          <g class="batman-zone" data-player="mevar" tabindex="0" role="button" aria-label="Mevar profile">
+            <polygon class="batman-zone__shape" points="84.2,503.9 110.1,493.6 125.5,491.6 127.8,495.9 124.3,506.4 147.3,494.2 147.7,498.2 143.8,502.1 136.5,508.3 118.3,514.6 117,518.1 114.9,524 128,527.3 146.3,526.8 155,525.9 168.6,525.9 181.6,525 182.3,517.6 181.4,506.5 198.5,496.7 199.5,502.4 201.1,507.2 201.1,513.1 203.8,516.4 206.3,517.4 206.1,522.6 214.3,527.5 218.6,526.7 222.5,527.1 226.2,529.8 234.6,529.5 237.9,530.4 244,532.2 248.4,531.6 250.6,530.2 256.4,532.2 269.1,532.6 273.4,531 273.2,527.3 274.9,524.4 271.6,522.2 266.4,519.9 268.7,502.8 275,506.3 285.1,450.7 291,400.2 297.4,365.6 301,336.9 290.6,322.6 283.9,319 270.7,309.8 257.6,310.6 256.8,298.7 251.2,276.8 243.7,258.9 242.9,278.8 233.3,279.2 225.3,282 220.6,263.7 216.6,281.6 216.6,297.9 216.4,304.5 217.2,308.8 219.1,313.7 210.9,315.3 205.9,319 191,320.1 187.7,325.2 189.3,330.1 180.9,337.3 178.1,344.4 161.6,360.4 162.1,366.2 159.9,374.4 152.2,397.6 140.1,424 131.3,439.5" />
+            <text class="batman-zone__label" x="232" y="250" text-anchor="middle">MEVAR</text>
+          </g>
+          <g class="batman-zone" data-player="abrikos" tabindex="0" role="button" aria-label="Abrikos profile">
+            <polygon class="batman-zone__shape" points="701,388.1 707.7,349.6 700.3,344.9 694.2,336.8 695.6,323 699.9,316.2 709.7,311.2 714.5,310.5 718.5,309.8 720.5,312.2 724.6,318.3 730.3,318.3 733.7,315.2 740.4,316.6 744.1,313.5 742.1,309.2 738.4,304.8 736.7,299.4 727.3,283.2 738.4,285.5 746.8,278.1 755.3,277.1 751.6,263.3 762.7,274.7 766.1,281.5 769.1,287.6 772.5,288.2 773.5,295 779.9,291.9 785.7,286.2 792.1,285.9 794.1,290.3 784.3,297.7 776.9,302.4 778.9,310.5 776.8,315.4 787.7,316.9 790.4,320.2 799.6,321.2 809.1,328.8 820.4,331.5 828.8,337.2 841.1,338.6 849.7,341.7 853.4,345.4 856.7,347.7 861.2,350.4 861.5,356.4 864,364.9 865,373.2 866.2,382.3 865.5,389.6 861.2,391.2 856.5,393.3 858.2,406.4 857.3,410.9 858.2,416.8 860.3,424 859.1,428.3 864.8,434.1 874.4,437.7 878.6,444 880.1,450.6 855.1,449.2 843.4,445.5 826.5,441.5 826.2,435.5 825.8,427.3 824.1,423.6 827.8,419.6 825.3,413.6 825.8,410.7 829,406.7 829.5,401.9 827,398.7 825.8,407.3 820.7,410.2 816.1,418.2 811.8,424.7 807.8,431.3 794.4,432.7 786.6,432.5 785,436.9 787.6,445.1 791.6,451.6 792.2,464.7 796.1,467.1 797.7,474.8 798.7,479.3 795.3,484.8 798.8,491.3 800,495.3 801.9,496.3 803.3,502.7 807.8,509.1 814.3,514.3 818.7,519.3 820.1,523.4 821.1,528.8 809,529.8 795.7,529.9 784.2,528 776.4,525.8 776,516.4 775.7,505.9 774.2,498.5 774.2,492.8 768.7,493.8 760.9,489.7 760.6,481.9 756.8,477.9 758.9,474.5 751.9,465.3 750.6,459 750.7,445.6 746.8,440.4 731,441.5 719,444.4 711.6,446.4" />
+            <text class="batman-zone__label" x="756" y="256" text-anchor="middle">ABRIKOS</text>
+          </g>
+          <g class="batman-zone" data-player="fancul" tabindex="0" role="button" aria-label="Fancul profile">
+            <polygon class="batman-zone__shape" points="351.4,532.7 359.4,494.6 368.4,471.1 397.5,407.5 418.5,342.8 423.5,320.8 422,315.3 425.6,315.3 426.5,312.3 418.5,307.2 414.6,298.6 420.5,301 423.9,301.4 420.2,295.3 415.9,292.1 410.3,283 409,274.9 414,280.2 417,281.7 416.1,277.1 412.6,269.8 413.1,257.2 425.2,222.7 442.8,196.4 454.9,191.7 455.8,189.7 458.6,188.9 465.3,183.7 470.1,184.8 473.6,183.2 475.7,173.2 473.8,169.6 474.5,158.1 475.8,149.2 480.3,130.7 485.3,118.8 485.1,138.4 494.8,137 504.1,139.9 507.6,120.6 512.6,142.9 513.3,156.5 513.5,165.4 510.9,173 518,171.1 524.7,168.9 530.8,166.8 534.3,168.3 536.5,173 531,179.3 525.6,180.4 520.4,181.1 513.1,182.2 510.7,183.7 510.9,187.3 513.9,189.1 515.2,191.2 520,191 525,194.7 532.8,199.5 534.5,202.7 537.5,204.9 546.6,214.7 557.5,236.4 562.3,250.9 567.5,267.8 569,273.7 571.6,279.7 575.3,273.6 577,284 575.9,287.3 577.2,291.6 579.8,291.7 581.3,285.3 583.3,294.7 583.1,300.7 583.3,304.2 587.8,297.9 588.5,306.4 590,310.3 592.2,312.5 590.7,315.9 594.1,315.7 593.3,318.8 594.3,323.1 598,325.5 598,328.5 598.3,331.3 601.1,332.9 602.2,335.4 603.2,337.8 605.4,340.4 606.5,343.9 608,347.1 611.5,347.4 610.2,351.3 611.7,353.2 615.6,355.4 614.3,358.9 616.7,361.9 619.7,363.9 618.6,367.1 620.8,368.6 623.4,369.7 621.5,372.3 624.1,375.1 624.9,378.8 628,379.8 628,385.3 630.6,389.6 632.1,392.6 635.4,394.6 633.4,397.5 635.8,400.3 637.3,404 634.7,405.8 633.6,408.8 633.8,412.4 630.8,410.2 628.8,413.5 626.5,412.2 626.4,417 624,414.2 618.7,413.9 615.5,413.6 614.8,410.1 611.2,408.7 611.8,404.9 609,402.9 608.5,399.9 604.4,399.5 606.4,395.1 600.9,393.1 602.5,389.5 598.9,386.6 596.2,385.7 598.8,382.9 594.4,379.9 595.9,377.5 590.2,374.6 592.8,372.6 586.8,366.9 588.5,364.7 583.2,360.4 585.7,358 583.4,355.5 576.7,353.4 580.4,350.1 576.7,348.4 578.4,345.7 574.3,344.7 575.7,341.6 569.2,339.9 584.1,372 611.1,427 633,479.3 643.1,508 647.5,537 636.1,519.5 618.2,499.2 605.7,492.1 597.9,503.6 598.3,512 606.4,517.1 615.8,520.8 619.2,527.9 619.5,533 592.5,535 572.3,533.3 556.8,531.9 554.7,523.8 552.7,520.8 551.7,515.4 548,510.3 550.4,507.3 548.7,504.6 545.6,499.9 547.3,496.5 533.8,488.4 527.1,496.8 515.9,512.4 508.2,503.3 498,490.4 494,485 481.5,494.2 474.4,504.9 468,497.5 458.6,491.1 449.5,486.1 444.7,491.5 442,496.8 440.3,500.2 439.7,507 437,513 433.9,515.4 433.3,522.8 433.6,527.9 433.3,531.6 423.8,532.6 402.6,534.3 373.2,534 372.5,529.6 374.5,526.9 374.5,523.8 381.3,519.8 389.7,518.1 391.4,514.7 395.1,512.4 397.2,508.3 393.8,504.6 395.1,499.9 397.8,493.5 382.6,508 381.3,498.5 364.1,514.7" />
+            <text class="batman-zone__label" x="496" y="106" text-anchor="middle">FANCUL</text>
+          </g>
+          <g class="batman-zone batman-zone--decor" aria-label="dolkipopki">
+            <polygon class="batman-zone__shape" points="923.8,461.9 928,456.9 939,452.7 942.5,451.3 941.1,446.4 945.4,443.5 950.3,441.5 956.4,441 958.7,444.1 962.8,445 974.7,442.6 980.8,443.3 983.4,446.9 984.6,449.7 976.9,453.5 974.5,456.2 981.5,457.4 986.5,458.1 986.2,462.4 985.8,467.2 984,469.5 983.5,480.2 983,498.8 983,514 983.4,522.5 976.3,526.2 961,528 947.3,527.5 937.3,524.9 932.9,500 929.9,476.3 929.3,469.8 926.1,466.5" />
+            <text class="batman-zone__label" x="952" y="428" text-anchor="middle">DOLKIPOPKI</text>
+          </g>
+        </svg>
+        <div class="home-hero__hint" aria-hidden="true">CLICK A BATMAN OR SCROLL DOWN ↓</div>
+      </section>
+
+      <div id="profilesGrid" class="profiles-screens"></div>
     </main>
   </div>
+
+  <div id="videoModal" class="video-modal" aria-hidden="true" role="dialog" aria-label="Tournament highlight player">
+    <div class="video-frame">
+      <div class="video-frame__head">
+        <span id="clipTitle" class="video-frame__title">CLIP #1</span>
+        <div class="video-frame__head-actions">
+          <button id="clipRandomBtn" class="video-btn" type="button">Random</button>
+          <button id="clipCloseBtn" class="video-btn video-btn--close" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="video-frame__media">
+        <video id="clipVideo" class="video-frame__video" playsinline></video>
+      </div>
+
+      <div class="video-frame__controls">
+        <button id="clipPlayBtn" class="video-btn" type="button">Pause</button>
+        <label class="video-volume">
+          <span>VOL</span>
+          <input id="clipVolume" type="range" min="0" max="1" step="0.05" value="0.7">
+        </label>
+      </div>
+
+      <div class="video-frame__footer">
+        <span class="video-frame__roster-label">ROSTER:</span>
+        <div id="clipPlayers" class="video-frame__players"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="comicModal" class="comic-modal" aria-hidden="true" role="dialog" aria-label="Player origin comic">
+    <div class="comic-reader">
+      <div class="comic-reader__head">
+        <span id="comicTitle" class="comic-reader__title">PLAYER STORY</span>
+        <button id="comicCloseBtn" class="video-btn video-btn--close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="comic-reader__stage">
+        <img id="comicPageImg" class="comic-reader__img" src="" alt="Comic page">
+        <div id="comicEmpty" class="comic-reader__empty">STORY COMING SOON</div>
+      </div>
+      <div class="comic-reader__pager">
+        <button id="comicPrevBtn" class="video-btn" type="button">← Prev</button>
+        <div id="comicPagesList" class="comic-reader__pages"></div>
+        <button id="comicNextBtn" class="video-btn" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nostalgiaPopup" class="nostalgia-popup" aria-hidden="true">
+    <button id="nostalgiaTrigger" class="nostalgia-popup__btn" type="button" aria-label="Поностальгіруєм?">
+      <div class="nostalgia-bubble">
+        <svg class="nostalgia-bubble__svg" viewBox="0 0 320 185" aria-hidden="true">
+          <defs>
+            <pattern id="comicHalftone" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.9" fill="#0b0c14" />
+            </pattern>
+          </defs>
+          <g transform="translate(11, 10)">
+            <path d="M58,128 C28,126 16,104 22,82 C12,64 24,38 50,36 C60,16 92,10 116,24 C136,8 176,10 194,28 C222,22 252,36 254,60 C276,68 278,100 256,114 C250,136 220,144 196,136 C178,150 144,150 124,138 C114,154 96,166 74,170 C86,156 90,144 88,134 C76,136 66,134 58,128 Z" fill="url(#comicHalftone)" />
+          </g>
+          <path d="M58,128 C28,126 16,104 22,82 C12,64 24,38 50,36 C60,16 92,10 116,24 C136,8 176,10 194,28 C222,22 252,36 254,60 C276,68 278,100 256,114 C250,136 220,144 196,136 C178,150 144,150 124,138 C114,154 96,166 74,170 C86,156 90,144 88,134 C76,136 66,134 58,128 Z" fill="#ffffff" stroke="#0b0c14" stroke-width="5.5" stroke-linejoin="round" />
+        </svg>
+        <span class="nostalgia-bubble__text">ПОНОСТАЛЬГІРУЄМ?</span>
+      </div>
+      <div class="nostalgia-batman">
+        <img src="./batman.jpg" alt="Batman">
+      </div>
+    </button>
+  </div>
+
+  <div id="smokeTransition" class="smoke-transition" aria-hidden="true">
+    <canvas id="smokeCanvas" class="smoke-canvas"></canvas>
+  </div>
+
+  <video id="voiceLinePlayer" class="sr-only" playsinline></video>
 
   <script src="./app.js"></script>
 </body>

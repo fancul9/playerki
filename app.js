@@ -97,9 +97,161 @@ const ATTRIBUTE_BY_HERO = ATTRIBUTE_GROUPS.reduce((acc, group) => {
 }, {});
 
 const TEAM_META = {
-  radiant: { label: "Сяйво" },
-  dire: { label: "Пітьма" }
+  radiant: { label: "Radiant" },
+  dire: { label: "Dire" }
 };
+
+const WORD_CLOUD_COLORS = [
+  "#b9ff4b",
+  "#ff5a79",
+  "#35e0ff",
+  "#d46bff",
+  "#ffd84d",
+  "#4dff9a",
+  "#ff8c42",
+  "#6ea8ff",
+  "#ff6bd6",
+  "#7ef5c8"
+];
+
+const WORD_CLOUD_SLOTS = [
+  { left: "50%", top: "6%", size: 30, rot: -2 },
+  { left: "50%", top: "93%", size: 28, rot: 2 },
+  { left: "18%", top: "7%", size: 25, rot: -6 },
+  { left: "82%", top: "7%", size: 26, rot: 5 },
+  { left: "18%", top: "92%", size: 24, rot: 4 },
+  { left: "82%", top: "92%", size: 25, rot: -5 },
+  { left: "6%", top: "28%", size: 22, rot: -10 },
+  { left: "94%", top: "30%", size: 23, rot: 9 },
+  { left: "6%", top: "50%", size: 22, rot: 6 },
+  { left: "94%", top: "52%", size: 22, rot: -6 },
+  { left: "6%", top: "72%", size: 23, rot: -8 },
+  { left: "94%", top: "74%", size: 21, rot: 8 }
+];
+
+const TOURNAMENT_CLIPS = [
+  { id: 1, src: "./1.mp4", zoom: 1, players: ["fancul", "gibson", "ataraxia", "mevar", "hon"] },
+  { id: 2, src: "./2.mp4", zoom: 1.28, players: ["fancul", "gibson", "ataraxia", "mevar", "hon"] },
+  { id: 3, src: "./3.mp4", zoom: 1, players: ["fancul", "gibson", "ataraxia", "mevar", "hon"] },
+  { id: 4, src: "./4.mp4", zoom: 1.28, players: ["fancul", "evlscrm", "ataraxia", "mevar", "abrikos"] }
+];
+
+const SQUAD_PLAYERS = [
+  {
+    id: "fancul",
+    name: "fancul",
+    role: "Captain • 180 cm",
+    portrait: "./profiles/fancul.jpeg",
+    avatarPos: "49.5% 28%",
+    bio: "PLAYERKI captain holding the center with twin chainsaw blades.",
+    tags: ["180 cm", "Captain", "Chainsaw Man"],
+    voiceLine: "./sounds/voices/fancul_voice.wav",
+    voiceTitle: "всьо, ми проєбали",
+    voiceVolume: 0.90,
+    words: ["виграйте лінію", "я поеду?", "ДЕТЕКШИН", "підіді", "мясо", "бот", "без моніка", "вейк ап", "ноу войс", "найкращий", "Чудово!", "кв"],
+    comicPages: [
+      "./comics/fancul/fancul_1.jpeg",
+      "./comics/fancul/fancul_2.jpeg",
+      "./comics/fancul/fancul_3.jpeg",
+      "./comics/fancul/fancul_4.jpeg"
+    ]
+  },
+  {
+    id: "ataraxia",
+    name: "ataraxia",
+    role: "Core • 178 cm • 18 y.o.",
+    portrait: "./profiles/ataraxia.jpeg",
+    avatarPos: "34.5% 38%",
+    bio: "Dual climbing ice axes and Nysa ink — built for the climb.",
+    tags: ["178 cm", "18 y.o.", "Nysa"],
+    voiceLine: "./sounds/voices/ataraxia_voice.mp4",
+    voiceTitle: "Nice, no light",
+    voiceVolume: 0.70,
+    words: ["ЇБАТИ ЇБАТИ ГІБСОН", "misplay after misplay", "не внятно говориш", "працюємо", "я поеду?", "го рош", "лагає", "по 33", "Nysa", "мясо", "у мене"]
+  },
+  {
+    id: "gibson",
+    name: "gibson",
+    role: "Core • 193 cm",
+    portrait: "./profiles/gibson.jpeg",
+    avatarPos: "63.5% 30%",
+    bio: "Tallest player in the squad. Over-ear headphones on, Dendi voodoo doll on the belt.",
+    tags: ["193 cm", "Dendi Doll", "Headphones"],
+    voiceLine: "./sounds/voices/gibson_voice.wav",
+    voiceTitle: "Паузу, паузу!",
+    voiceVolume: 0.90,
+    words: ["владік забери його від мене", "малой, ти стакаєш?", "бізнес кол", "з хрестом", "на нахуй", "братику", "хедсет", "їбати", "підар", "паузу", "у мене"]
+  },
+  {
+    id: "mevar",
+    name: "mevar",
+    role: "Support • 176 cm • 16 y.o.",
+    portrait: "./profiles/mevar.jpeg",
+    avatarPos: "23% 56%",
+    bio: "Bloody meat hook ready in the shadows.",
+    tags: ["176 cm", "16 y.o.", "Pudge Hook"],
+    voiceLine: "./sounds/voices/mevar_voice.wav",
+    voiceTitle: "да я ебал",
+    voiceVolume: 0.90,
+    words: ["я думаю нужно купить mantle of intelligence", "он всеми хуками попал", "го напишем", "(кашель)", "мопс"]
+  },
+  {
+    id: "abrikos",
+    name: "abrikos",
+    role: "Last Roster • 178 cm • 19 y.o.",
+    portrait: "./profiles/abrikos.jpeg",
+    avatarPos: "75.5% 56%",
+    bio: "Chilling on the rooftop block with a fresh apricot in hand.",
+    tags: ["178 cm", "19 y.o.", "Apricot"],
+    voiceMuted: true,
+    words: ["молодці хлоці", "запізнюсь", "чемпіон", "дякую", "оке"],
+    comicPages: [
+      "./comics/abrikos/abrikos_1.jpeg",
+      "./comics/abrikos/abrikos_2.jpeg",
+      "./comics/abrikos/abrikos_3.jpeg",
+      "./comics/abrikos/abrikos_4.jpeg"
+    ]
+  },
+  {
+    id: "hon",
+    name: "Hon",
+    role: "3× Champion 🏆 • 178 cm • 18 y.o.",
+    portrait: "./profiles/hon.jpeg",
+    avatarPos: "14% 37%",
+    bio: "3-time tournament winner. Wheel of Wonder on his back, sleeping wolf in his arms.",
+    tags: ["178 cm", "18 y.o.", "3× Champion", "Ringmaster"],
+    voiceLine: "./sounds/voices/hon_voice.wav",
+    voiceTitle: "ДА НАЖМИ СМОК ПИКОФНИ ГЕРОЯ!",
+    voiceVolume: 0.90,
+    words: ["могу на бейне", "анус мірани", "не достаю", "тімбер 5", "маладец", "папа"],
+    comicPages: [
+      "./comics/hon/hon_1.jpeg",
+      "./comics/hon/hon_2.jpeg",
+      "./comics/hon/hon_3.jpeg",
+      "./comics/hon/hon_4.jpeg"
+    ]
+  },
+  {
+    id: "evlscrm",
+    name: "evlscrm",
+    role: "Stand-in • 172 cm • 15 y.o.",
+    portrait: "./profiles/evlscrm.jpeg",
+    avatarPos: "88% 45%",
+    bio: "Glasses, school backpack, and a tiny aquarium with the legendary piranha.",
+    tags: ["172 cm", "15 y.o.", "Piranha"],
+    voiceLine: "./sounds/voices/yegorogod_voice.mp4",
+    voiceTitle: "Єгорогод прайм",
+    voiceVolume: 0.50,
+    words: ["я хочу в вєтмо", "gege animals", "for marchik", "ЄГОРОГОД", "йди нафіг", "ШООО?", "чому?", "бабка", "67"],
+    comicPages: [
+      "./comics/evlscrm/evil_1.jpeg",
+      "./comics/evlscrm/evil_2.jpeg",
+      "./comics/evlscrm/evil_3.jpeg",
+      "./comics/evlscrm/evil_4.jpeg",
+      "./comics/evlscrm/evil_5.jpeg"
+    ]
+  }
+];
 
 const BASE_SEQUENCE = [
   { kind: "ban", team: "dire" },
@@ -136,6 +288,33 @@ const HEROES = HERO_SLUGS.map((slug) => ({
 }));
 
 const DOM = {
+  brandHomeBtn: document.querySelector("#brandHomeBtn"),
+  draftsTabBtn: document.querySelector("#draftsTabBtn"),
+  draftsView: document.querySelector("#draftsView"),
+  homeView: document.querySelector("#homeView"),
+  profilesGrid: document.querySelector("#profilesGrid"),
+  moonVideoTrigger: document.querySelector("#moonVideoTrigger"),
+  videoModal: document.querySelector("#videoModal"),
+  clipTitle: document.querySelector("#clipTitle"),
+  clipRandomBtn: document.querySelector("#clipRandomBtn"),
+  clipCloseBtn: document.querySelector("#clipCloseBtn"),
+  clipVideo: document.querySelector("#clipVideo"),
+  clipPlayBtn: document.querySelector("#clipPlayBtn"),
+  clipVolume: document.querySelector("#clipVolume"),
+  clipPlayers: document.querySelector("#clipPlayers"),
+  nostalgiaPopup: document.querySelector("#nostalgiaPopup"),
+  nostalgiaTrigger: document.querySelector("#nostalgiaTrigger"),
+  smokeTransition: document.querySelector("#smokeTransition"),
+  smokeCanvas: document.querySelector("#smokeCanvas"),
+  comicModal: document.querySelector("#comicModal"),
+  comicTitle: document.querySelector("#comicTitle"),
+  comicCloseBtn: document.querySelector("#comicCloseBtn"),
+  comicPageImg: document.querySelector("#comicPageImg"),
+  comicEmpty: document.querySelector("#comicEmpty"),
+  comicPrevBtn: document.querySelector("#comicPrevBtn"),
+  comicNextBtn: document.querySelector("#comicNextBtn"),
+  comicPagesList: document.querySelector("#comicPagesList"),
+  voiceLinePlayer: document.querySelector("#voiceLinePlayer"),
   currentActionLabel: document.querySelector("#currentActionLabel"),
   currentActionHint: document.querySelector("#currentActionHint"),
   mainClock: document.querySelector("#mainClock"),
@@ -147,20 +326,31 @@ const DOM = {
   resetBtn: document.querySelector("#resetBtn"),
   heroGroups: document.querySelector("#heroGroups"),
   draftLadder: document.querySelector("#draftLadder"),
-  selectedHeroPreview: document.querySelector("#selectedHeroPreview"),
-  selectedHeroState: document.querySelector("#selectedHeroState"),
-  selectedHeroName: document.querySelector("#selectedHeroName"),
-  selectedHeroMeta: document.querySelector("#selectedHeroMeta"),
-  confirmActionBtn: document.querySelector("#confirmActionBtn")
+  confirmName: document.querySelector("#confirmName"),
+  confirmAction: document.querySelector("#confirmAction"),
+  confirmActionBtn: document.querySelector("#confirmActionBtn"),
+  searchOverlay: document.querySelector("#searchOverlay"),
+  searchOverlayText: document.querySelector("#searchOverlayText")
 };
 
 let lastTick = performance.now();
+let currentView = "home";
+let lastClipId = null;
+let visibleProfileId = null;
+let nostalgiaTimer = null;
+let smokeRafId = null;
+let searchQuery = "";
+let searchOverlayVisible = false;
+let searchOverlayTimer = null;
 let state = createInitialState();
 
 setup();
 
 function setup() {
+  renderProfiles();
+  setupProfileObserver();
   bindEvents();
+  setView("home");
   render();
   startTicker();
 }
@@ -178,15 +368,114 @@ function createInitialState() {
     reserve: { radiant: 130, dire: 130 },
     currentIndex: 0,
     mainTimeRemaining: sequence[0].baseTime,
-    running: true,
+    started: false,
+    running: false,
     selectedHero: null,
     history: []
   };
 }
 
 function bindEvents() {
+  DOM.brandHomeBtn.addEventListener("click", () => {
+    if (currentView === "home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    setView("home");
+  });
+  DOM.draftsTabBtn.addEventListener("click", () => {
+    setView("drafts");
+  });
+
+  document.querySelectorAll(".batman-zone[data-player]").forEach((zone) => {
+    const goToProfile = () => {
+      scrollToPlayerProfile(zone.dataset.player);
+    };
+    zone.addEventListener("click", goToProfile);
+    zone.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        goToProfile();
+      }
+    });
+  });
+
+  window.addEventListener("mousemove", (event) => {
+    if (currentView !== "home") {
+      return;
+    }
+    const nearTop = event.clientY <= 92;
+    document.body.classList.toggle("header-visible", nearTop);
+  });
+
+  document.addEventListener("mouseleave", () => {
+    if (currentView === "home") {
+      document.body.classList.remove("header-visible");
+    }
+  });
+
+  if (DOM.moonVideoTrigger) {
+    DOM.moonVideoTrigger.addEventListener("click", () => openRandomClipWithSmoke());
+    DOM.moonVideoTrigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openRandomClipWithSmoke();
+      }
+    });
+  }
+
+  if (DOM.nostalgiaTrigger) {
+    DOM.nostalgiaTrigger.addEventListener("click", () => {
+      const targetPlayer = visibleProfileId;
+      hideNostalgiaPopup();
+      openRandomClipWithSmoke(targetPlayer);
+    });
+  }
+
+  DOM.clipRandomBtn.addEventListener("click", openRandomClip);
+  DOM.clipCloseBtn.addEventListener("click", closeVideoModal);
+  DOM.videoModal.addEventListener("click", (event) => {
+    if (event.target === DOM.videoModal) {
+      closeVideoModal();
+    }
+  });
+  DOM.clipPlayBtn.addEventListener("click", toggleClipPlayback);
+  DOM.clipVideo.addEventListener("click", toggleClipPlayback);
+  DOM.clipVideo.addEventListener("play", () => { DOM.clipPlayBtn.textContent = "Pause"; });
+  DOM.clipVideo.addEventListener("pause", () => { DOM.clipPlayBtn.textContent = "Play"; });
+  DOM.clipVolume.addEventListener("input", () => {
+    DOM.clipVideo.volume = Number(DOM.clipVolume.value);
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && DOM.videoModal.classList.contains("video-modal--open")) {
+      closeVideoModal();
+    }
+    if (DOM.comicModal.classList.contains("comic-modal--open")) {
+      if (event.key === "Escape") closeComicModal();
+      if (event.key === "ArrowLeft") stepComicPage(-1);
+      if (event.key === "ArrowRight") stepComicPage(1);
+    }
+  });
+
+  DOM.comicCloseBtn.addEventListener("click", closeComicModal);
+  DOM.comicModal.addEventListener("click", (event) => {
+    if (event.target === DOM.comicModal) closeComicModal();
+  });
+  DOM.comicPrevBtn.addEventListener("click", () => stepComicPage(-1));
+  DOM.comicNextBtn.addEventListener("click", () => stepComicPage(1));
+  DOM.comicPageImg.addEventListener("click", (event) => {
+    const rect = DOM.comicPageImg.getBoundingClientRect();
+    const clickX = event.clientX - rect.left;
+    stepComicPage(clickX >= rect.width / 2 ? 1 : -1);
+  });
+
   DOM.pauseBtn.addEventListener("click", () => {
-    state.running = !state.running;
+    if (!state.started) {
+      state.started = true;
+      state.running = true;
+    } else {
+      state.running = !state.running;
+    }
     lastTick = performance.now();
     renderActionSummary();
     renderControls();
@@ -199,7 +488,7 @@ function bindEvents() {
     const currentStep = getCurrentStep();
     const board = deriveBoard();
 
-    if (!currentStep || !state.selectedHero || board.statusByHero.has(state.selectedHero)) {
+    if (!state.started || !currentStep || !state.selectedHero || board.statusByHero.has(state.selectedHero)) {
       return;
     }
 
@@ -208,6 +497,831 @@ function bindEvents() {
       automated: false
     });
   });
+
+  window.addEventListener("keydown", handleGlobalSearchKeydown);
+}
+
+function setView(view) {
+  currentView = view;
+  const isHome = view === "home";
+  document.documentElement.classList.toggle("is-home", isHome);
+  document.body.classList.toggle("is-home", isHome);
+  document.body.classList.remove("header-visible");
+  DOM.draftsTabBtn.classList.toggle("tab--active", !isHome);
+  DOM.homeView.setAttribute("aria-hidden", String(!isHome));
+  if (!isHome) {
+    stopVoiceLine();
+    closeVideoModal();
+    closeComicModal();
+    clearNostalgiaTimer();
+    hideNostalgiaPopup();
+  }
+  window.scrollTo(0, 0);
+  if (isHome) {
+    visibleProfileId = null;
+    clearNostalgiaTimer();
+    hideNostalgiaPopup();
+    clearSearch(true);
+  }
+}
+
+const SMOKE_FRAME_COUNT = 36;
+const smokeFrames = Array.from({ length: SMOKE_FRAME_COUNT }, (_, i) => {
+  const img = new Image();
+  img.src = `./smoke_frames/f${String(i).padStart(2, "0")}.png`;
+  return img;
+});
+
+const smokeBurstCanvas = document.createElement("canvas");
+const smokePopAudio = new Audio("./sounds/smoke_pop.mp3");
+smokePopAudio.preload = "auto";
+smokePopAudio.volume = 0.78;
+
+const nextPageAudio = new Audio("./sounds/next_page.mp3");
+nextPageAudio.preload = "auto";
+nextPageAudio.volume = 0.75;
+
+function playNextPageSound() {
+  try {
+    nextPageAudio.currentTime = 0;
+    nextPageAudio.play().catch(() => {});
+  } catch {
+    // Ignore playback errors
+  }
+}
+
+let smokeAudioCtx = null;
+
+function playSmokeWhoosh(durationMs) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!smokeAudioCtx) smokeAudioCtx = new AudioCtx();
+    if (smokeAudioCtx.state === "suspended") smokeAudioCtx.resume();
+
+    const now = smokeAudioCtx.currentTime;
+    const dur = durationMs / 1000;
+    const sampleRate = smokeAudioCtx.sampleRate;
+    const length = Math.floor(sampleRate * dur);
+    const buffer = smokeAudioCtx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+
+    // Soft pink-ish noise for airy billowing smoke texture
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2 + white * 0.08) * 1.4;
+    }
+
+    const src = smokeAudioCtx.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = smokeAudioCtx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.setValueAtTime(1.1, now);
+    filter.frequency.setValueAtTime(190, now);
+    filter.frequency.exponentialRampToValueAtTime(860, now + dur * 0.78);
+    filter.frequency.exponentialRampToValueAtTime(420, now + dur);
+
+    const gain = smokeAudioCtx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + dur * 0.65);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(smokeAudioCtx.destination);
+
+    src.start(now);
+    src.stop(now + dur);
+  } catch {
+    // Ignore audio errors if browser blocks autoplay
+  }
+}
+
+function playSmokePopSound() {
+  try {
+    smokePopAudio.currentTime = 0;
+    smokePopAudio.play().catch(() => {});
+  } catch {
+    // Ignore playback errors
+  }
+}
+
+function playSmokeTransition(onPeak) {
+  if (smokeRafId) {
+    window.cancelAnimationFrame(smokeRafId);
+    smokeRafId = null;
+  }
+
+  const canvas = DOM.smokeCanvas;
+  const ctx = canvas.getContext("2d");
+  const burstCtx = smokeBurstCanvas.getContext("2d");
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cw = Math.round(vw * dpr);
+  const ch = Math.round(vh * dpr);
+
+  [canvas, smokeBurstCanvas].forEach((c) => {
+    if (c.width !== cw || c.height !== ch) {
+      c.width = cw;
+      c.height = ch;
+    }
+  });
+
+  DOM.smokeTransition.classList.add("smoke-transition--active");
+  DOM.smokeTransition.setAttribute("aria-hidden", "false");
+
+  const FILL_MS = 1160;
+  const BLAST_MS = 360;
+  const DURATION = FILL_MS + BLAST_MS;
+  const diag = Math.hypot(cw, ch);
+  let peakFired = false;
+  const startTime = performance.now();
+
+  playSmokeWhoosh(FILL_MS);
+
+  // Pre-generate sharp anime radial speed rays for the shockwave reveal
+  const rays = Array.from({ length: 24 }, (_, i) => ({
+    angle: (i / 24) * Math.PI * 2 + (Math.random() - 0.5) * 0.14,
+    width: (5 + Math.random() * 11) * dpr,
+    reach: diag * (0.45 + Math.random() * 0.25)
+  }));
+
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const easeOutQuart = (x) => 1 - Math.pow(1 - x, 4);
+
+  function drawHdFrame(targetCtx, frameIdx, zoom = 1) {
+    const clamped = Math.max(0, Math.min(SMOKE_FRAME_COUNT - 1, frameIdx));
+    const img = smokeFrames[clamped];
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    targetCtx.save();
+    targetCtx.imageSmoothingEnabled = true;
+    targetCtx.imageSmoothingQuality = "high";
+    if (zoom !== 1) {
+      const dw = cw * zoom;
+      const dh = ch * zoom;
+      targetCtx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    } else {
+      targetCtx.drawImage(img, 0, 0, cw, ch);
+    }
+    targetCtx.restore();
+  }
+
+  function frame(now) {
+    const elapsed = now - startTime;
+
+    if (!peakFired && elapsed >= FILL_MS) {
+      peakFired = true;
+      playSmokePopSound();
+      if (onPeak) onPeak();
+    }
+
+    ctx.clearRect(0, 0, cw, ch);
+
+    if (elapsed < FILL_MS) {
+      // 1. Fill phase: billowing HD purple smoke fills 100% of screen (frames 0 -> 35)
+      const fPos = (elapsed / FILL_MS) * (SMOKE_FRAME_COUNT - 1);
+      drawHdFrame(ctx, Math.round(fPos), 1);
+    } else if (elapsed < DURATION) {
+      // 2. Instant anime shockwave blast reveal (no hang delay!)
+      const ft = (elapsed - FILL_MS) / BLAST_MS;
+      const blastEase = easeOutCubic(ft);
+      const waveRadius = blastEase * diag * 0.62;
+      const smokeZoom = 1 + easeOutQuart(ft) * 0.26;
+      const smokeAlpha = Math.max(0, 1 - Math.pow(ft, 1.8));
+
+      // Draw zoomed HD smoke onto offscreen canvas and blow a crisp circular shockwave through its center
+      burstCtx.save();
+      burstCtx.globalCompositeOperation = "source-over";
+      burstCtx.clearRect(0, 0, cw, ch);
+      const revFrame = Math.round((1 - ft * 0.55) * (SMOKE_FRAME_COUNT - 1));
+      drawHdFrame(burstCtx, revFrame, smokeZoom);
+
+      burstCtx.globalCompositeOperation = "destination-out";
+      const cutGrad = burstCtx.createRadialGradient(
+        cw / 2, ch / 2, Math.max(0, waveRadius * 0.72),
+        cw / 2, ch / 2, Math.max(1, waveRadius)
+      );
+      cutGrad.addColorStop(0, "rgba(0,0,0,1)");
+      cutGrad.addColorStop(0.75, "rgba(0,0,0,0.92)");
+      cutGrad.addColorStop(1, "rgba(0,0,0,0)");
+      burstCtx.fillStyle = cutGrad;
+      burstCtx.beginPath();
+      burstCtx.arc(cw / 2, ch / 2, waveRadius, 0, Math.PI * 2);
+      burstCtx.fill();
+      burstCtx.restore();
+
+      if (smokeAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = smokeAlpha;
+        ctx.drawImage(smokeBurstCanvas, 0, 0);
+        ctx.restore();
+      }
+
+      // Crisp bright anime shockwave rings (outer violet + inner pure white flash ring)
+      const ringAlpha = Math.max(0, 1 - ft * 1.15);
+      if (ringAlpha > 0.01) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cw / 2, ch / 2, waveRadius * 0.94, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(155, 78, 255, ${(ringAlpha * 0.95).toFixed(3)})`;
+        ctx.lineWidth = Math.max(2, (34 * (1 - ft)) * dpr);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cw / 2, ch / 2, waveRadius * 0.90, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 248, 255, ${ringAlpha.toFixed(3)})`;
+        ctx.lineWidth = Math.max(1.5, (14 * (1 - ft)) * dpr);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Sharp radial anime speed lines bursting outward with the shockwave
+      const rayAlpha = Math.max(0, 1 - ft * 1.35);
+      if (rayAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = rayAlpha;
+        for (let i = 0; i < rays.length; i++) {
+          const r = rays[i];
+          const head = Math.min(r.reach, waveRadius * 1.32);
+          const tail = waveRadius * 0.68;
+          if (head <= tail + 4) continue;
+          const cos = Math.cos(r.angle);
+          const sin = Math.sin(r.angle);
+          const hw = r.width * (1 - ft * 0.7);
+          const px = -sin * hw;
+          const py = cos * hw;
+
+          ctx.beginPath();
+          ctx.moveTo(cw / 2 + cos * head, ch / 2 + sin * head);
+          ctx.lineTo(cw / 2 + cos * tail + px, ch / 2 + sin * tail + py);
+          ctx.lineTo(cw / 2 + cos * tail - px, ch / 2 + sin * tail - py);
+          ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? "#ffffff" : "#b97aff";
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Quick initial center flash burst (first ~140ms)
+      if (ft < 0.36) {
+        const flashAlpha = (1 - ft / 0.36) * 0.78;
+        ctx.save();
+        const fGrad = ctx.createRadialGradient(cw / 2, ch / 2, 0, cw / 2, ch / 2, diag * 0.55);
+        fGrad.addColorStop(0, `rgba(255, 250, 255, ${flashAlpha.toFixed(3)})`);
+        fGrad.addColorStop(0.45, `rgba(195, 130, 255, ${(flashAlpha * 0.65).toFixed(3)})`);
+        fGrad.addColorStop(1, "rgba(120, 45, 230, 0)");
+        ctx.fillStyle = fGrad;
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.restore();
+      }
+    }
+
+    if (elapsed < DURATION) {
+      smokeRafId = window.requestAnimationFrame(frame);
+    } else {
+      smokeRafId = null;
+      ctx.clearRect(0, 0, cw, ch);
+      DOM.smokeTransition.classList.remove("smoke-transition--active");
+      DOM.smokeTransition.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  smokeRafId = window.requestAnimationFrame(frame);
+}
+
+function openRandomClipWithSmoke(preferredPlayerId = null) {
+  stopVoiceLine();
+  clearNostalgiaTimer();
+  hideNostalgiaPopup();
+  playSmokeTransition(() => openRandomClip(preferredPlayerId, 1000));
+}
+
+let clipPlayTimer = null;
+
+function openRandomClip(preferredPlayerId = null, playDelayMs = 0) {
+  if (typeof preferredPlayerId !== "string") {
+    preferredPlayerId = null;
+  }
+  let candidates = TOURNAMENT_CLIPS;
+  if (preferredPlayerId) {
+    const matching = TOURNAMENT_CLIPS.filter((clip) => clip.players.includes(preferredPlayerId));
+    if (matching.length) {
+      candidates = matching;
+    }
+  }
+  const pool = candidates.filter((clip) => clip.id !== lastClipId);
+  const clip = pool[Math.floor(Math.random() * pool.length)] || candidates[0];
+  lastClipId = clip.id;
+
+  DOM.clipTitle.textContent = `TOURNAMENT CLIP #${clip.id}`;
+  DOM.clipVideo.src = clip.src;
+  DOM.clipVideo.style.transform = clip.zoom && clip.zoom !== 1 ? `scale(${clip.zoom})` : "";
+  DOM.clipVideo.volume = Number(DOM.clipVolume.value);
+  DOM.clipPlayBtn.textContent = "Pause";
+
+  DOM.clipPlayers.innerHTML = "";
+  clip.players.forEach((playerId) => {
+    const player = SQUAD_PLAYERS.find((entry) => entry.id === playerId);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "video-player-tag";
+    btn.textContent = player ? player.name : playerId;
+    btn.addEventListener("click", () => {
+      closeVideoModal();
+      scrollToPlayerProfile(playerId);
+    });
+    DOM.clipPlayers.appendChild(btn);
+  });
+
+  DOM.videoModal.classList.add("video-modal--open");
+  DOM.videoModal.setAttribute("aria-hidden", "false");
+
+  if (clipPlayTimer) {
+    window.clearTimeout(clipPlayTimer);
+    clipPlayTimer = null;
+  }
+  DOM.clipVideo.pause();
+  DOM.clipPlayBtn.textContent = "Play";
+
+  const startPlayback = () => {
+    clipPlayTimer = null;
+    if (!DOM.videoModal.classList.contains("video-modal--open")) return;
+    DOM.clipVideo.play().catch(() => {
+      DOM.clipPlayBtn.textContent = "Play";
+    });
+  };
+
+  if (playDelayMs > 0) {
+    clipPlayTimer = window.setTimeout(startPlayback, playDelayMs);
+  } else {
+    startPlayback();
+  }
+}
+
+function toggleClipPlayback() {
+  if (DOM.clipVideo.paused) {
+    DOM.clipVideo.play().catch(() => {});
+  } else {
+    DOM.clipVideo.pause();
+  }
+}
+
+function closeVideoModal() {
+  if (clipPlayTimer) {
+    window.clearTimeout(clipPlayTimer);
+    clipPlayTimer = null;
+  }
+  DOM.clipVideo.pause();
+  DOM.videoModal.classList.remove("video-modal--open");
+  DOM.videoModal.setAttribute("aria-hidden", "true");
+  if (currentView === "home" && visibleProfileId) {
+    scheduleNostalgiaPopup();
+  }
+}
+
+function setupProfileObserver() {
+  const screens = document.querySelectorAll(".profile-screen");
+  if (!screens.length || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const visibility = new Map();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const playerId = entry.target.id.replace(/^profile-/, "");
+        visibility.set(playerId, entry.isIntersecting ? entry.intersectionRatio : 0);
+      });
+
+      let bestId = null;
+      let bestRatio = 0.45;
+      visibility.forEach((ratio, id) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestId = id;
+        }
+      });
+
+      if (bestId !== visibleProfileId) {
+        visibleProfileId = bestId;
+        clearNostalgiaTimer();
+        hideNostalgiaPopup();
+        if (currentView === "home" && visibleProfileId && !DOM.videoModal.classList.contains("video-modal--open")) {
+          scheduleNostalgiaPopup();
+        }
+      }
+    },
+    { threshold: [0, 0.45, 0.7] }
+  );
+
+  screens.forEach((screen) => observer.observe(screen));
+}
+
+function scheduleNostalgiaPopup() {
+  clearNostalgiaTimer();
+  const delayMs = 15000 + Math.floor(Math.random() * 15001);
+  nostalgiaTimer = window.setTimeout(() => {
+    nostalgiaTimer = null;
+    if (currentView === "home" && visibleProfileId && !DOM.videoModal.classList.contains("video-modal--open")) {
+      showNostalgiaPopup();
+    }
+  }, delayMs);
+}
+
+function clearNostalgiaTimer() {
+  if (nostalgiaTimer) {
+    window.clearTimeout(nostalgiaTimer);
+    nostalgiaTimer = null;
+  }
+}
+
+function showNostalgiaPopup() {
+  DOM.nostalgiaPopup.classList.add("nostalgia-popup--visible");
+  DOM.nostalgiaPopup.setAttribute("aria-hidden", "false");
+}
+
+function hideNostalgiaPopup() {
+  DOM.nostalgiaPopup.classList.remove("nostalgia-popup--visible");
+  DOM.nostalgiaPopup.setAttribute("aria-hidden", "true");
+}
+
+let activeProfileTimer = null;
+let activeVoiceBtn = null;
+
+function stopVoiceLine() {
+  if (DOM.voiceLinePlayer) {
+    DOM.voiceLinePlayer.pause();
+    DOM.voiceLinePlayer.currentTime = 0;
+  }
+  if (activeVoiceBtn) {
+    activeVoiceBtn.classList.remove("voiceline-btn--playing");
+    activeVoiceBtn = null;
+  }
+}
+
+function playVoiceLine(src, btn, volume = 0.84) {
+  if (!DOM.voiceLinePlayer || !src) return;
+  const wasSamePlaying = activeVoiceBtn === btn && !DOM.voiceLinePlayer.paused;
+  stopVoiceLine();
+  if (wasSamePlaying) return;
+
+  activeVoiceBtn = btn;
+  btn.classList.add("voiceline-btn--playing");
+  DOM.voiceLinePlayer.src = src;
+  DOM.voiceLinePlayer.volume = Math.max(0, Math.min(1, Number(volume) || 0.84));
+  DOM.voiceLinePlayer.onended = () => stopVoiceLine();
+  DOM.voiceLinePlayer.play().catch(() => stopVoiceLine());
+}
+
+function renderProfiles() {
+  DOM.profilesGrid.innerHTML = "";
+
+  const shieldIcon = `
+    <svg class="voiceline-box__badge" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+    </svg>
+  `;
+  const speakerIcon = `
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+  `;
+  const mutedIcon = `
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+  `;
+
+  SQUAD_PLAYERS.forEach((player, index) => {
+    const screen = document.createElement("section");
+    screen.id = `profile-${player.id}`;
+    screen.className = "profile-screen";
+
+    const prevPlayer = SQUAD_PLAYERS[index - 1] || null;
+    const nextPlayer = SQUAD_PLAYERS[index + 1] || null;
+
+    const wordsMarkup = (player.words || [])
+      .map((word, wordIndex) => {
+        const slot = WORD_CLOUD_SLOTS[wordIndex % WORD_CLOUD_SLOTS.length];
+        const color = WORD_CLOUD_COLORS[(wordIndex + index * 3) % WORD_CLOUD_COLORS.length];
+        const size = word.length > 22 ? Math.max(18, slot.size - 7) : slot.size;
+        return `<span class="profile-word" style="left:${slot.left};top:${slot.top};font-size:${size}px;color:${color};--rot:${slot.rot}deg;">${word}</span>`;
+      })
+      .join("");
+
+    const visualStyle = player.portrait
+      ? `background-image: url('${player.portrait}'); background-size: cover; background-position: center top;`
+      : `background-position: ${player.avatarPos};`;
+
+    const voiceMarkup = player.voiceMuted
+      ? `
+        <div class="voiceline-box">
+          <div class="voiceline-box__head">${shieldIcon}<span>PLAYERKI TALENT LINE</span></div>
+          <button class="voiceline-btn voiceline-btn--muted" type="button" disabled>
+            <span class="voiceline-btn__icon">${mutedIcon}</span>
+            <span class="voiceline-btn__all">MUTED</span>
+          </button>
+        </div>
+      `
+      : `
+        <div class="voiceline-box">
+          <div class="voiceline-box__head">${shieldIcon}<span>PLAYERKI TALENT LINE</span></div>
+          <button class="voiceline-btn" type="button" data-voice="${player.voiceLine || ""}" data-volume="${player.voiceVolume ?? 0.84}">
+            <span class="voiceline-btn__icon">${speakerIcon}</span>
+            <span><span class="voiceline-btn__all">${player.name}</span> <span class="voiceline-btn__line">— ${player.voiceTitle || "Voice Line"}</span></span>
+          </button>
+        </div>
+      `;
+
+    screen.innerHTML = `
+      <div class="profile-words" aria-hidden="true">${wordsMarkup}</div>
+      <article class="profile-card">
+        <div class="profile-card__visual" style="${visualStyle}">
+          <span class="profile-card__index">#0${index + 1}</span>
+        </div>
+        <div class="profile-card__content">
+          <div class="profile-card__main">
+            <h2 class="profile-card__name">${player.name}</h2>
+            <button class="profile-story-btn" type="button" data-story="${player.id}">Player Story</button>
+            ${voiceMarkup}
+          </div>
+          <div class="profile-card__nav">
+            <button class="profile-nav-btn" type="button" data-nav-prev ${prevPlayer ? "" : "disabled"}>↑ Top</button>
+            <button class="profile-nav-btn" type="button" data-nav-next ${nextPlayer ? "" : "disabled"}>↓ Bottom</button>
+            <button class="profile-nav-btn profile-nav-btn--top" type="button" data-jump-top>Main Page</button>
+          </div>
+        </div>
+      </article>
+    `;
+
+    screen.querySelector("[data-story]").addEventListener("click", () => {
+      stopVoiceLine();
+      openComicWithSmoke(player.id);
+    });
+
+    const voiceBtn = screen.querySelector("[data-voice]");
+    if (voiceBtn) {
+      voiceBtn.addEventListener("click", () => {
+        playVoiceLine(voiceBtn.dataset.voice, voiceBtn, voiceBtn.dataset.volume);
+      });
+    }
+
+    const prevBtn = screen.querySelector("[data-nav-prev]");
+    if (prevBtn && prevPlayer) {
+      prevBtn.addEventListener("click", () => {
+        scrollToPlayerProfile(prevPlayer.id);
+      });
+    }
+
+    const nextBtn = screen.querySelector("[data-nav-next]");
+    if (nextBtn && nextPlayer) {
+      nextBtn.addEventListener("click", () => {
+        scrollToPlayerProfile(nextPlayer.id);
+      });
+    }
+
+    screen.querySelector("[data-jump-top]").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    DOM.profilesGrid.appendChild(screen);
+  });
+}
+
+let activeComicPlayer = null;
+let activeComicPage = 0;
+
+function openComicWithSmoke(playerId) {
+  clearNostalgiaTimer();
+  hideNostalgiaPopup();
+  playSmokeTransition(() => openComicModal(playerId));
+}
+
+function openComicModal(playerId) {
+  const player = SQUAD_PLAYERS.find((entry) => entry.id === playerId);
+  if (!player) return;
+
+  activeComicPlayer = player;
+  activeComicPage = 0;
+  clearNostalgiaTimer();
+  hideNostalgiaPopup();
+
+  DOM.comicTitle.textContent = `${player.name.toUpperCase()} — STORY`;
+  renderComicPage(0);
+  DOM.comicModal.classList.add("comic-modal--open");
+  DOM.comicModal.setAttribute("aria-hidden", "false");
+}
+
+function closeComicModal() {
+  DOM.comicModal.classList.remove("comic-modal--open");
+  DOM.comicModal.setAttribute("aria-hidden", "true");
+  if (currentView === "home" && visibleProfileId) {
+    scheduleNostalgiaPopup();
+  }
+}
+
+function stepComicPage(delta) {
+  if (!activeComicPlayer) return;
+  const pages = activeComicPlayer.comicPages || [];
+  if (!pages.length) return;
+  const next = activeComicPage + delta;
+  if (next < 0 || next >= pages.length) return;
+  activeComicPage = next;
+  renderComicPage(delta > 0 ? 1 : -1);
+}
+
+function renderComicPage(direction = 0) {
+  const pages = activeComicPlayer?.comicPages || [];
+  DOM.comicPagesList.innerHTML = "";
+
+  if (!pages.length) {
+    DOM.comicPageImg.hidden = true;
+    DOM.comicPageImg.removeAttribute("src");
+    DOM.comicEmpty.hidden = false;
+    DOM.comicPrevBtn.disabled = true;
+    DOM.comicNextBtn.disabled = true;
+    return;
+  }
+
+  DOM.comicEmpty.hidden = true;
+  DOM.comicPageImg.hidden = false;
+  DOM.comicPageImg.classList.remove("comic-reader__img--next", "comic-reader__img--prev");
+  DOM.comicPageImg.src = pages[activeComicPage];
+  if (direction !== 0) {
+    playNextPageSound();
+    void DOM.comicPageImg.offsetWidth;
+    DOM.comicPageImg.classList.add(direction > 0 ? "comic-reader__img--next" : "comic-reader__img--prev");
+  }
+  DOM.comicPrevBtn.disabled = activeComicPage === 0;
+  DOM.comicNextBtn.disabled = activeComicPage >= pages.length - 1;
+
+  pages.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `comic-page-btn${idx === activeComicPage ? " comic-page-btn--active" : ""}`;
+    btn.textContent = String(idx + 1);
+    btn.addEventListener("click", () => {
+      if (idx === activeComicPage) return;
+      const dir = idx > activeComicPage ? 1 : -1;
+      activeComicPage = idx;
+      renderComicPage(dir);
+    });
+    DOM.comicPagesList.appendChild(btn);
+  });
+}
+
+function scrollToPlayerProfile(playerId) {
+  const screen = document.querySelector(`#profile-${playerId}`);
+  if (!screen) {
+    return;
+  }
+
+  document.querySelectorAll(".profile-screen--active").forEach((el) => {
+    el.classList.remove("profile-screen--active");
+  });
+
+  screen.classList.add("profile-screen--active");
+  screen.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  if (activeProfileTimer) {
+    window.clearTimeout(activeProfileTimer);
+  }
+  activeProfileTimer = window.setTimeout(() => {
+    screen.classList.remove("profile-screen--active");
+    activeProfileTimer = null;
+  }, 2200);
+}
+
+function handleGlobalSearchKeydown(event) {
+  if (currentView !== "drafts") {
+    return;
+  }
+
+  if (event.ctrlKey || event.metaKey || event.altKey) {
+    return;
+  }
+
+  const target = event.target;
+  if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+    return;
+  }
+
+  if (event.key === "Escape") {
+    if (searchQuery) {
+      event.preventDefault();
+      clearSearch(true);
+    }
+    return;
+  }
+
+  if (event.key === "Backspace" || event.key === "Delete") {
+    if (searchQuery) {
+      event.preventDefault();
+      updateSearchQuery(searchQuery.slice(0, -1));
+    }
+    return;
+  }
+
+  if (event.key.length === 1 && /^[a-zA-Z0-9 '\-]$/.test(event.key)) {
+    if (event.key === " " && !searchQuery) {
+      return;
+    }
+    event.preventDefault();
+    if (searchQuery.length < 24) {
+      updateSearchQuery(searchQuery + event.key);
+    }
+  }
+}
+
+function updateSearchQuery(nextQuery) {
+  searchQuery = nextQuery;
+  if (searchOverlayTimer) {
+    window.clearTimeout(searchOverlayTimer);
+    searchOverlayTimer = null;
+  }
+
+  if (searchQuery) {
+    searchOverlayVisible = true;
+    searchOverlayTimer = window.setTimeout(() => {
+      searchOverlayVisible = false;
+      searchOverlayTimer = null;
+      renderSearchOverlay();
+    }, 1500);
+  } else {
+    searchOverlayVisible = false;
+  }
+
+  renderSearchOverlay();
+  renderHeroGroups();
+}
+
+function clearSearch(shouldRender = true) {
+  const hadQuery = Boolean(searchQuery);
+  searchQuery = "";
+  searchOverlayVisible = false;
+  if (searchOverlayTimer) {
+    window.clearTimeout(searchOverlayTimer);
+    searchOverlayTimer = null;
+  }
+
+  if (shouldRender && hadQuery) {
+    renderSearchOverlay();
+    renderHeroGroups();
+  } else if (!shouldRender) {
+    renderSearchOverlay();
+  }
+}
+
+function normalizeSearch(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function matchesHeroSearch(hero, query) {
+  const trimmed = query.trim().toLowerCase();
+  if (!trimmed) {
+    return true;
+  }
+
+  if (hero.name.toLowerCase().includes(trimmed)) {
+    return true;
+  }
+
+  const normalizedQuery = normalizeSearch(trimmed);
+  if (!normalizedQuery) {
+    return true;
+  }
+
+  if (normalizeSearch(hero.name).includes(normalizedQuery)) {
+    return true;
+  }
+
+  const initials = hero.name
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .map((word) => word[0] || "")
+    .join("");
+  return initials.startsWith(normalizedQuery);
+}
+
+function renderSearchOverlay() {
+  const active = Boolean(searchQuery.trim()) && searchOverlayVisible;
+  if (!active) {
+    DOM.searchOverlay.classList.remove("search-overlay--visible");
+    DOM.searchOverlay.setAttribute("aria-hidden", "true");
+    return;
+  }
+
+  DOM.searchOverlayText.textContent = searchQuery.toUpperCase();
+  DOM.searchOverlay.classList.add("search-overlay--visible");
+  DOM.searchOverlay.setAttribute("aria-hidden", "false");
 }
 
 function render() {
@@ -238,13 +1352,20 @@ function renderActionSummary() {
   DOM.mainClock.textContent = isComplete ? "00:00" : formatClock(state.mainTimeRemaining);
   DOM.clockModeLabel.textContent = isComplete
     ? "Completed"
-    : usingReserve
-      ? `${TEAM_META[currentStep.team].label} reserve in use`
-      : "Main time";
+    : !state.started
+      ? "Press Start to begin"
+      : usingReserve
+        ? `${TEAM_META[currentStep.team].label} reserve in use`
+        : "Main time";
 
   DOM.radiantReserve.textContent = formatClock(state.reserve.radiant);
   DOM.direReserve.textContent = formatClock(state.reserve.dire);
-  DOM.pauseBtn.textContent = state.running && !isComplete ? "Pause" : "Resume";
+  DOM.pauseBtn.textContent = !state.started
+    ? "Start"
+    : state.running && !isComplete
+      ? "Pause"
+      : "Resume";
+  DOM.pauseBtn.classList.toggle("ghost-button--start", !state.started);
 }
 
 function renderHeroGroups() {
@@ -258,7 +1379,7 @@ function renderHeroGroups() {
     const header = document.createElement("div");
     header.className = "hero-group__header";
     header.innerHTML = `
-      <span class="hero-group__label">${group.icon} ${group.label}</span>
+      <span class="hero-group__label">${group.label}</span>
     `;
 
     const grid = document.createElement("div");
@@ -286,10 +1407,17 @@ function buildHeroCard(hero, board) {
       : `hero-card--picked-${heroState.team} hero-card--disabled`
     : "";
   const isSelected = state.selectedHero === hero.slug ? "hero-card--selected" : "";
+  const isSearching = Boolean(searchQuery.trim());
+  const isMatch = isSearching ? matchesHeroSearch(hero, searchQuery) : false;
+  const searchClass = isSearching
+    ? isMatch
+      ? "hero-card--matched"
+      : "hero-card--dimmed"
+    : "";
   const card = document.createElement("button");
 
   card.type = "button";
-  card.className = `hero-card ${statusClass} ${isSelected}`.trim();
+  card.className = `hero-card ${statusClass} ${searchClass} ${isSelected}`.trim();
   card.setAttribute("aria-label", hero.name);
   card.setAttribute("aria-pressed", String(state.selectedHero === hero.slug));
   card.innerHTML = `
@@ -315,74 +1443,76 @@ function buildHeroCard(hero, board) {
 
 function renderDraftLadder() {
   DOM.draftLadder.innerHTML = "";
+  const PITCH = 28;
+  const GAP = 3;
+  const SLOT_H = { ban: 38, pick: 50 };
+
   const board = document.createElement("div");
-  board.className = "draft-board";
-
-  const radiantLane = document.createElement("div");
-  radiantLane.className = "draft-lane draft-lane--radiant";
-
-  const direLane = document.createElement("div");
-  direLane.className = "draft-lane draft-lane--dire";
-
-  const offsets = {
-    radiant: 0,
-    dire: 0
+  board.className = "ladder";
+  const lanes = {
+    radiant: document.createElement("div"),
+    dire: document.createElement("div")
   };
+  lanes.radiant.className = "ladder-lane ladder-lane--radiant";
+  lanes.dire.className = "ladder-lane ladder-lane--dire";
+  const numbers = document.createElement("div");
+  numbers.className = "ladder-numbers";
 
-  state.sequence.forEach((step, index) => {
+  const bottoms = { radiant: 0, dire: 0 };
+  const items = state.sequence.map((step, index) => {
     const action = state.actions[index] || null;
     const isCurrent = state.currentIndex === index;
-    const slotHeight = step.kind === "ban" ? 30 : 40;
-    const top = offsets[step.team];
-    const slot = buildDraftSlot({ step, action, isCurrent, number: step.number });
-
-    slot.style.top = `${top}px`;
-
-    if (step.team === "radiant") {
-      radiantLane.appendChild(slot);
-    } else {
-      direLane.appendChild(slot);
-    }
-    offsets[step.team] += slotHeight + 8;
+    const centerY = index * PITCH + PITCH / 2;
+    const height = SLOT_H[step.kind];
+    const top = Math.max(centerY - height / 2, bottoms[step.team] ? bottoms[step.team] + GAP : 0);
+    bottoms[step.team] = top + height;
+    return { step, index, action, isCurrent, centerY, height, top };
   });
 
-  const boardHeight = Math.max(offsets.radiant, offsets.dire);
-  board.style.height = `${boardHeight}px`;
+  const total = Math.max(state.sequence.length * PITCH, bottoms.radiant, bottoms.dire);
+  const pct = (v) => `${(v / total) * 100}%`;
 
-  board.appendChild(radiantLane);
-  board.appendChild(direLane);
+  items.forEach(({ step, index, action, isCurrent, centerY, height, top }) => {
+    const slot = buildDraftSlot({ step, action, isCurrent });
+    slot.style.top = pct(top);
+    slot.style.height = pct(height);
+    lanes[step.team].appendChild(slot);
+
+    const line = document.createElement("span");
+    line.className = "ladder-line";
+    line.style.top = pct(centerY);
+    lanes[step.team].appendChild(line);
+
+    const num = document.createElement("div");
+    num.className = `ladder-num${isCurrent ? " ladder-num--current" : ""}`;
+    num.style.top = pct(index * PITCH);
+    num.style.height = pct(PITCH);
+    num.textContent = step.number;
+    numbers.appendChild(num);
+  });
+
+  [lanes.radiant, numbers, lanes.dire].forEach((el) => {
+    board.appendChild(el);
+  });
   DOM.draftLadder.appendChild(board);
 }
-
-function buildDraftSlot({ step, action, isCurrent, number }) {
+function buildDraftSlot({ step, action, isCurrent }) {
   const slot = document.createElement("div");
   const classes = ["draft-slot", `draft-slot--${step.kind}`];
-  const labelMarkup = `<div class="draft-slot__label"><span class="draft-slot__dash">---</span><span class="draft-slot__index">${number}</span></div>`;
 
   if (action?.heroSlug) {
     const hero = HEROES.find((item) => item.slug === action.heroSlug);
     classes.push("draft-slot--filled");
-    slot.className = classes.join(" ");
-    slot.innerHTML = `<div class="draft-slot__hero"><img src="${hero.image}" alt="${hero.name}"></div>${labelMarkup}`;
-    return slot;
-  }
-
-  if (action?.skipped) {
+    slot.innerHTML = `<img src="${hero.image}" alt="${hero.name}">`;
+  } else if (action?.skipped) {
     classes.push("draft-slot--skip");
-    slot.className = classes.join(" ");
-    slot.innerHTML = `<div class="draft-slot__state">PASS</div>${labelMarkup}`;
-    return slot;
-  }
-
-  if (isCurrent) {
+    slot.innerHTML = `<span class="draft-slot__x">✕</span>`;
+  } else if (isCurrent) {
     classes.push("draft-slot--current");
-    slot.className = classes.join(" ");
-    slot.innerHTML = `<div class="draft-slot__state">${step.kind === "ban" ? "БЛОК" : "ПІК"}</div>${labelMarkup}`;
-    return slot;
+    slot.innerHTML = `<span class="draft-slot__state">${step.kind === "ban" ? "BAN" : "PICK"}</span>`;
   }
 
   slot.className = classes.join(" ");
-  slot.innerHTML = labelMarkup;
   return slot;
 }
 
@@ -391,50 +1521,44 @@ function renderSelectedHero() {
   const currentStep = getCurrentStep();
   const hero = HEROES.find((entry) => entry.slug === state.selectedHero);
   const heroState = hero ? board.statusByHero.get(hero.slug) : null;
+  const btn = DOM.confirmActionBtn;
+
+  btn.style.backgroundImage = "";
+  DOM.confirmAction.className = "draft-confirm__action";
+
+  if (!currentStep) {
+    DOM.confirmName.textContent = "DRAFT COMPLETE";
+    DOM.confirmAction.textContent = "";
+    return;
+  }
 
   if (!hero) {
-    DOM.selectedHeroPreview.innerHTML = "<span>No hero</span>";
-    DOM.selectedHeroState.textContent = currentStep
-      ? currentStep.kind === "ban" ? "ЗАБАНИТИ" : "ПІК"
-      : "DONE";
-    DOM.selectedHeroName.textContent = "NO HERO";
-    DOM.selectedHeroMeta.textContent = currentStep
-      ? "Обери героя ліворуч і підтверди праворуч."
-      : "Скинь драфт, щоб почати заново.";
+    DOM.confirmName.textContent = "SELECT A HERO";
+    DOM.confirmAction.textContent = currentStep.kind === "ban" ? "BAN" : "PICK";
+    DOM.confirmAction.classList.add(`draft-confirm__action--${currentStep.kind}`, "draft-confirm__action--dim");
     return;
   }
 
-  DOM.selectedHeroPreview.innerHTML = `<img src="${hero.image}" alt="${hero.name}">`;
-  DOM.selectedHeroName.textContent = hero.name.toUpperCase();
+  btn.style.backgroundImage = `linear-gradient(90deg, rgba(8, 10, 20, 0.35), rgba(8, 10, 20, 0.7)), url("${hero.image}")`;
+  DOM.confirmName.textContent = hero.name.toUpperCase();
 
-  if (!heroState && currentStep) {
-    DOM.selectedHeroState.textContent = currentStep.kind === "ban" ? "ЗАБАНИТИ" : "ПІК";
-    DOM.selectedHeroMeta.textContent = `${TEAM_META[currentStep.team].label} підтверджує цього героя зараз.`;
+  if (heroState) {
+    DOM.confirmAction.textContent = heroState.kind === "ban" ? "BANNED" : "PICKED";
+    DOM.confirmAction.classList.add("draft-confirm__action--dim");
     return;
   }
 
-  if (!heroState) {
-    DOM.selectedHeroState.textContent = "AVAILABLE";
-    DOM.selectedHeroMeta.textContent = "Герой вільний.";
-    return;
-  }
-
-  DOM.selectedHeroState.textContent = heroState.kind === "ban" ? "ЗАБАНИТИ" : "ВИБРАНО";
-  DOM.selectedHeroMeta.textContent = `${TEAM_META[heroState.team].label} ${heroState.kind === "ban" ? "забанили" : "взяли"} цього героя.`;
+  DOM.confirmAction.textContent = currentStep.kind === "ban" ? "BAN" : "PICK";
+  DOM.confirmAction.classList.add(`draft-confirm__action--${currentStep.kind}`);
 }
 
 function renderControls() {
   const currentStep = getCurrentStep();
   const board = deriveBoard();
   const selectedState = state.selectedHero ? board.statusByHero.get(state.selectedHero) : null;
-  const canConfirm = Boolean(currentStep && state.selectedHero && !selectedState);
+  const canConfirm = Boolean(state.started && currentStep && state.selectedHero && !selectedState);
 
   DOM.undoBtn.disabled = state.history.length === 0;
-  DOM.confirmActionBtn.textContent = !currentStep
-    ? "Draft complete"
-    : currentStep.kind === "ban"
-      ? "Підтвердити блок"
-      : "Підтвердити пік";
   DOM.confirmActionBtn.disabled = !canConfirm;
 }
 
@@ -464,6 +1588,7 @@ function resolveAction(actionPayload) {
   state.selectedHero = actionPayload.heroSlug;
   state.running = state.currentIndex < state.sequence.length;
   lastTick = performance.now();
+  clearSearch(false);
   render();
 }
 
@@ -527,6 +1652,7 @@ function handleTimeout() {
 }
 
 function resetDraft() {
+  clearSearch(false);
   state = createInitialState();
   render();
   lastTick = performance.now();
@@ -535,7 +1661,7 @@ function resetDraft() {
 function startTicker() {
   window.setInterval(() => {
     const currentStep = getCurrentStep();
-    if (!state.running || !currentStep) {
+    if (!state.started || !state.running || !currentStep) {
       return;
     }
 

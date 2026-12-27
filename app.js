@@ -126,7 +126,54 @@ const WORD_CLOUD_SLOTS = [
   { left: "6%", top: "50%", size: 22, rot: 6 },
   { left: "94%", top: "52%", size: 22, rot: -6 },
   { left: "6%", top: "72%", size: 23, rot: -8 },
-  { left: "94%", top: "74%", size: 21, rot: 8 }
+  { left: "94%", top: "74%", size: 21, rot: 8 },
+  { left: "34%", top: "13%", size: 22, rot: -4 },
+  { left: "66%", top: "86%", size: 22, rot: 4 }
+];
+
+const BATMAN_RADIO_TRACKS = [
+  { title: "Batman Theme #1", src: "./sounds/radio/theme1.mp4" },
+  { title: "Batman Theme #2", src: "./sounds/radio/theme2.mp4" },
+  { title: "Batman Theme #3", src: "./sounds/radio/theme3.mp4" },
+  { title: "Batman Theme #4", src: "./sounds/radio/theme4.mp4" }
+];
+
+const ACHIEVEMENTS = [
+  {
+    id: "jonta",
+    icon: "🕵️",
+    title: "Шпион Джонта",
+    desc: "Знайдено доброго друга команди Playerki",
+    hint: "Подвійний агент якийсь ховається в тіні"
+  },
+  {
+    id: "dolkipopki",
+    icon: "🗑️",
+    title: "Предатель",
+    desc: "Знайдено предателя і любителя команди Type Shi",
+    hint: "Олицетворение предательства и ничтожности"
+  },
+  {
+    id: "evlscrm_fish",
+    icon: "🐟",
+    title: "я хочу в вєтмо",
+    desc: "Знайдено рибку ветмо",
+    hint: "я хочу в вєтмо"
+  },
+  {
+    id: "abrikos_trophy",
+    icon: "🏆",
+    title: "Победа",
+    desc: "Знайдено победний клич",
+    hint: "Чемпіони"
+  },
+  {
+    id: "ataraxia_misplay",
+    icon: "⚡",
+    title: "Misplay After Misplay",
+    desc: "Знайдено фразу Владислава Дуняка &lt;3",
+    hint: "33"
+  }
 ];
 
 const TOURNAMENT_CLIPS = [
@@ -148,7 +195,7 @@ const SQUAD_PLAYERS = [
     voiceLine: "./sounds/voices/fancul_voice.wav",
     voiceTitle: "всьо, ми проєбали",
     voiceVolume: 0.90,
-    words: ["виграйте лінію", "я поеду?", "ДЕТЕКШИН", "підіді", "мясо", "бот", "без моніка", "вейк ап", "ноу войс", "найкращий", "Чудово!", "кв"],
+    words: ["виграйте лінію", "я поеду?", "ДЕТЕКШИН", "підіді", "мясо", "бот", "без моніка", "вейк ап", "ноу войс", "найкращий", "Чудово!", "кв", "тп фуріона"],
     comicPages: [
       "./comics/fancul/fancul_1.jpeg",
       "./comics/fancul/fancul_2.jpeg",
@@ -175,7 +222,19 @@ const SQUAD_PLAYERS = [
       "./comics/ataraxia/ataraxia_4.jpeg",
       "./comics/ataraxia/ataraxia_5.jpeg",
       "./comics/ataraxia/ataraxia_6.jpeg"
-    ]
+    ],
+    comicHotspots: {
+      5: [
+        {
+          viewBox: "0 0 2688 1512",
+          points: "1458,909 1572,925 1586,902 1610,880 1645,863 1690,852 1740,847 1790,847 1845,854 1895,869 1936,892 1964,922 1978,956 1976,994 1958,1028 1926,1055 1880,1074 1825,1084 1765,1087 1700,1082 1645,1069 1604,1048 1578,1020 1565,986 1564,956",
+          sound: "./sounds/misplay.mp4",
+          volume: 1.0,
+          achievementId: "ataraxia_misplay",
+          ariaLabel: "Play Misplay after misplay voice line"
+        }
+      ]
+    }
   },
   {
     id: "gibson",
@@ -235,7 +294,19 @@ const SQUAD_PLAYERS = [
       "./comics/abrikos/abrikos_2.jpeg",
       "./comics/abrikos/abrikos_3.jpeg",
       "./comics/abrikos/abrikos_4.jpeg"
-    ]
+    ],
+    comicHotspots: {
+      3: [
+        {
+          viewBox: "0 0 2688 1512",
+          points: "1984,668 2008,656 2056,650 2105,656 2129,668 2128,684 2142,676 2156,668 2175,670 2178,686 2172,718 2153,750 2120,776 2118,792 2106,796 2096,786 2082,806 2072,818 2076,826 2072,844 2086,858 2106,866 2116,914 2115,926 2096,936 2056,940 2016,936 1997,926 1996,914 2006,866 2026,858 2040,844 2036,826 2040,818 2030,806 2016,786 2006,796 1994,792 1992,776 1959,750 1940,718 1934,686 1937,670 1956,668 1970,676 1984,684",
+          sound: "./sounds/win.wav",
+          volume: 0.90,
+          achievementId: "abrikos_trophy",
+          ariaLabel: "Play Victory Trophy sound"
+        }
+      ]
+    }
   },
   {
     id: "hon",
@@ -282,6 +353,7 @@ const SQUAD_PLAYERS = [
       points: "1202,232 1214,220 1250,208 1310,202 1370,201 1435,204 1482,212 1497,225 1495,238 1489,246 1520,275 1548,312 1567,358 1577,406 1574,455 1559,502 1532,542 1496,574 1485,579 1410,584 1330,588 1235,592 1218,576 1184,544 1156,502 1139,455 1132,406 1140,356 1158,310 1184,272 1212,248 1202,238",
       sound: "./sounds/vetmo.mp4",
       volume: 1.0,
+      achievementId: "evlscrm_fish",
       ariaLabel: "Play Vetmo fishbowl sound"
     }
   }
@@ -330,7 +402,8 @@ const DOM = {
   moonVideoTrigger: document.querySelector("#moonVideoTrigger"),
   videoModal: document.querySelector("#videoModal"),
   clipTitle: document.querySelector("#clipTitle"),
-  clipRandomBtn: document.querySelector("#clipRandomBtn"),
+  clipPrevBtn: document.querySelector("#clipPrevBtn"),
+  clipNextBtn: document.querySelector("#clipNextBtn"),
   clipCloseBtn: document.querySelector("#clipCloseBtn"),
   clipVideo: document.querySelector("#clipVideo"),
   clipPlayBtn: document.querySelector("#clipPlayBtn"),
@@ -341,12 +414,27 @@ const DOM = {
   comicModal: document.querySelector("#comicModal"),
   comicTitle: document.querySelector("#comicTitle"),
   comicCloseBtn: document.querySelector("#comicCloseBtn"),
+  comicFrame: document.querySelector("#comicFrame"),
   comicPageImg: document.querySelector("#comicPageImg"),
+  comicHotspotMap: document.querySelector("#comicHotspotMap"),
   comicEmpty: document.querySelector("#comicEmpty"),
   comicPrevBtn: document.querySelector("#comicPrevBtn"),
   comicNextBtn: document.querySelector("#comicNextBtn"),
   comicPagesList: document.querySelector("#comicPagesList"),
+  batmanRadio: document.querySelector("#batmanRadio"),
+  radioTrackTitle: document.querySelector("#radioTrackTitle"),
+  radioToggleBtn: document.querySelector("#radioToggleBtn"),
+  radioNextBtn: document.querySelector("#radioNextBtn"),
+  radioVolume: document.querySelector("#radioVolume"),
+  radioSeek: document.querySelector("#radioSeek"),
+  radioPlayer: document.querySelector("#radioPlayer"),
   voiceLinePlayer: document.querySelector("#voiceLinePlayer"),
+  achToggleBtn: document.querySelector("#achToggleBtn"),
+  achCount: document.querySelector("#achCount"),
+  achPanel: document.querySelector("#achPanel"),
+  achList: document.querySelector("#achList"),
+  achResetBtn: document.querySelector("#achResetBtn"),
+  achToastStack: document.querySelector("#achToastStack"),
   currentActionLabel: document.querySelector("#currentActionLabel"),
   currentActionHint: document.querySelector("#currentActionHint"),
   mainClock: document.querySelector("#mainClock"),
@@ -367,7 +455,7 @@ const DOM = {
 
 let lastTick = performance.now();
 let currentView = "home";
-let lastClipId = null;
+let currentClipIdx = 0;
 let smokeRafId = null;
 let searchQuery = "";
 let searchOverlayVisible = false;
@@ -429,6 +517,30 @@ function bindEvents() {
     });
   });
 
+  document.querySelectorAll("[data-achievement]").forEach((zone) => {
+    zone.addEventListener("click", () => {
+      unlockAchievement(zone.dataset.achievement);
+    });
+  });
+
+  if (DOM.achToggleBtn && DOM.achPanel) {
+    DOM.achToggleBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = DOM.achPanel.hidden;
+      DOM.achPanel.hidden = !willOpen;
+      DOM.achToggleBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+    document.addEventListener("click", (event) => {
+      if (!DOM.achPanel.hidden && !DOM.achPanel.contains(event.target) && event.target !== DOM.achToggleBtn) {
+        DOM.achPanel.hidden = true;
+        DOM.achToggleBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  if (DOM.achResetBtn) {
+    DOM.achResetBtn.addEventListener("click", resetAchievements);
+  }
+
   window.addEventListener("mousemove", (event) => {
     if (currentView !== "home") {
       return;
@@ -453,7 +565,8 @@ function bindEvents() {
     });
   }
 
-  DOM.clipRandomBtn.addEventListener("click", openRandomClip);
+  DOM.clipPrevBtn.addEventListener("click", () => stepClip(-1));
+  DOM.clipNextBtn.addEventListener("click", () => stepClip(1));
   DOM.clipCloseBtn.addEventListener("click", closeVideoModal);
   DOM.videoModal.addEventListener("click", (event) => {
     if (event.target === DOM.videoModal) {
@@ -468,8 +581,10 @@ function bindEvents() {
     DOM.clipVideo.volume = Number(DOM.clipVolume.value);
   });
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && DOM.videoModal.classList.contains("video-modal--open")) {
-      closeVideoModal();
+    if (DOM.videoModal.classList.contains("video-modal--open")) {
+      if (event.key === "Escape") closeVideoModal();
+      if (event.key === "ArrowLeft") stepClip(-1);
+      if (event.key === "ArrowRight") stepClip(1);
     }
     if (DOM.comicModal.classList.contains("comic-modal--open")) {
       if (event.key === "Escape") closeComicModal();
@@ -479,6 +594,24 @@ function bindEvents() {
   });
 
   DOM.comicCloseBtn.addEventListener("click", closeComicModal);
+  if (DOM.radioToggleBtn) {
+    DOM.radioToggleBtn.addEventListener("click", toggleBatmanRadio);
+  }
+  if (DOM.radioNextBtn) {
+    DOM.radioNextBtn.addEventListener("click", () => nextBatmanRadioTrack(true));
+  }
+  if (DOM.radioVolume) {
+    DOM.radioVolume.addEventListener("input", syncBatmanRadioVolume);
+  }
+  if (DOM.radioSeek) {
+    DOM.radioSeek.addEventListener("pointerdown", () => { radioIsSeeking = true; });
+    DOM.radioSeek.addEventListener("input", handleRadioSeekInput);
+    DOM.radioSeek.addEventListener("change", () => {
+      handleRadioSeekInput();
+      radioIsSeeking = false;
+    });
+    window.addEventListener("pointerup", () => { radioIsSeeking = false; });
+  }
   DOM.comicModal.addEventListener("click", (event) => {
     if (event.target === DOM.comicModal) closeComicModal();
   });
@@ -813,29 +946,24 @@ function playSmokeTransition(onPeak) {
   smokeRafId = window.requestAnimationFrame(frame);
 }
 
-function openRandomClipWithSmoke(preferredPlayerId = null) {
+function openRandomClipWithSmoke() {
   stopVoiceLine();
-  playSmokeTransition(() => openRandomClip(preferredPlayerId, 1000));
+  pauseRadioForVideo();
+  playSmokeTransition(() => openClipByIndex(currentClipIdx, 1000));
 }
 
 let clipPlayTimer = null;
 
-function openRandomClip(preferredPlayerId = null, playDelayMs = 0) {
-  if (typeof preferredPlayerId !== "string") {
-    preferredPlayerId = null;
-  }
-  let candidates = TOURNAMENT_CLIPS;
-  if (preferredPlayerId) {
-    const matching = TOURNAMENT_CLIPS.filter((clip) => clip.players.includes(preferredPlayerId));
-    if (matching.length) {
-      candidates = matching;
-    }
-  }
-  const pool = candidates.filter((clip) => clip.id !== lastClipId);
-  const clip = pool[Math.floor(Math.random() * pool.length)] || candidates[0];
-  lastClipId = clip.id;
+function stepClip(delta) {
+  const nextIdx = (currentClipIdx + delta + TOURNAMENT_CLIPS.length) % TOURNAMENT_CLIPS.length;
+  openClipByIndex(nextIdx, 0);
+}
 
-  DOM.clipTitle.textContent = `TOURNAMENT CLIP #${clip.id}`;
+function openClipByIndex(index, playDelayMs = 0) {
+  currentClipIdx = ((index % TOURNAMENT_CLIPS.length) + TOURNAMENT_CLIPS.length) % TOURNAMENT_CLIPS.length;
+  const clip = TOURNAMENT_CLIPS[currentClipIdx];
+
+  DOM.clipTitle.textContent = `TOURNAMENT CLIP #${clip.id} (${currentClipIdx + 1}/${TOURNAMENT_CLIPS.length})`;
   DOM.clipVideo.src = clip.src;
   DOM.clipVideo.style.transform = clip.zoom && clip.zoom !== 1 ? `scale(${clip.zoom})` : "";
   DOM.clipVideo.volume = Number(DOM.clipVolume.value);
@@ -896,6 +1024,7 @@ function closeVideoModal() {
   DOM.clipVideo.pause();
   DOM.videoModal.classList.remove("video-modal--open");
   DOM.videoModal.setAttribute("aria-hidden", "true");
+  resumeRadioAfterVideo();
 }
 
 let activeProfileTimer = null;
@@ -907,9 +1036,10 @@ function stopVoiceLine() {
     DOM.voiceLinePlayer.currentTime = 0;
   }
   if (activeVoiceBtn) {
-    activeVoiceBtn.classList.remove("voiceline-btn--playing", "profile-hotspot--playing");
+    activeVoiceBtn.classList.remove("voiceline-btn--playing", "profile-hotspot--playing", "comic-hotspot--playing");
     activeVoiceBtn = null;
   }
+  setRadioDucked(false);
 }
 
 function playVoiceLine(src, btn, volume = 0.84) {
@@ -921,9 +1051,12 @@ function playVoiceLine(src, btn, volume = 0.84) {
   activeVoiceBtn = btn;
   if (btn.classList.contains("profile-hotspot")) {
     btn.classList.add("profile-hotspot--playing");
+  } else if (btn.classList.contains("comic-hotspot")) {
+    btn.classList.add("comic-hotspot--playing");
   } else {
     btn.classList.add("voiceline-btn--playing");
   }
+  setRadioDucked(true);
   DOM.voiceLinePlayer.src = src;
   DOM.voiceLinePlayer.volume = Math.max(0, Math.min(1, Number(volume) || 0.84));
   DOM.voiceLinePlayer.onended = () => stopVoiceLine();
@@ -1031,6 +1164,9 @@ function renderProfiles() {
     if (secretHotspotEl) {
       const triggerSecretSound = () => {
         playVoiceLine(secretHotspotEl.dataset.secretSound, secretHotspotEl, secretHotspotEl.dataset.secretVolume);
+        if (player.secretHotspot?.achievementId) {
+          unlockAchievement(player.secretHotspot.achievementId);
+        }
       };
       secretHotspotEl.addEventListener("click", triggerSecretSound);
       secretHotspotEl.addEventListener("keydown", (event) => {
@@ -1073,6 +1209,312 @@ function renderProfiles() {
 let activeComicPlayer = null;
 let activeComicPage = 0;
 
+// Batman Radio (site-wide ambient player using hidden <video> for reliable .mp4 audio)
+const radioAudio = DOM.radioPlayer || new Audio();
+radioAudio.preload = "auto";
+let radioTrackIdx = Math.floor(Math.random() * BATMAN_RADIO_TRACKS.length);
+let radioIsPlaying = false;
+let radioPausedByVideo = false;
+let radioDucked = false;
+let radioSkipCount = 0;
+let radioLoadToken = 0;
+let radioIsSeeking = false;
+let radioUserStopped = false;
+
+const RADIO_MASTER_GAIN = 0.84;
+
+function syncBatmanRadioVolume() {
+  const base = (DOM.radioVolume ? Number(DOM.radioVolume.value) : 0.16) * RADIO_MASTER_GAIN;
+  radioAudio.volume = Math.max(0, Math.min(1, radioDucked ? base * 0.25 : base));
+}
+
+function setRadioDucked(duck) {
+  radioDucked = duck;
+  syncBatmanRadioVolume();
+}
+
+function updateRadioSeekUi(ratio = 0) {
+  if (!DOM.radioSeek) return;
+  const clamped = Math.max(0, Math.min(1, Number.isFinite(ratio) ? ratio : 0));
+  DOM.radioSeek.value = String(Math.round(clamped * 1000));
+  DOM.radioSeek.style.setProperty("--seek-pct", `${(clamped * 100).toFixed(2)}%`);
+}
+
+function handleRadioSeekInput() {
+  if (!DOM.radioSeek) return;
+  const ratio = Number(DOM.radioSeek.value) / 1000;
+  DOM.radioSeek.style.setProperty("--seek-pct", `${(ratio * 100).toFixed(2)}%`);
+  if (Number.isFinite(radioAudio.duration) && radioAudio.duration > 0) {
+    radioAudio.currentTime = ratio * radioAudio.duration;
+  }
+}
+
+function updateBatmanRadioUi(customTitle = null) {
+  const track = BATMAN_RADIO_TRACKS[radioTrackIdx];
+  if (DOM.radioTrackTitle) {
+    DOM.radioTrackTitle.textContent = customTitle || (track ? track.title : "No tracks");
+  }
+  if (DOM.radioToggleBtn) {
+    DOM.radioToggleBtn.textContent = radioIsPlaying ? "⏸" : "▶";
+  }
+  if (DOM.batmanRadio) {
+    DOM.batmanRadio.classList.toggle("batman-radio--playing", radioIsPlaying);
+  }
+}
+
+function handleRadioTrackFailure(token) {
+  if (token !== radioLoadToken || !radioIsPlaying) return;
+  radioLoadToken += 1;
+  radioSkipCount += 1;
+  if (radioSkipCount < BATMAN_RADIO_TRACKS.length) {
+    loadAndPlayRadioTrack(radioTrackIdx + 1);
+  } else {
+    radioSkipCount = 0;
+    radioIsPlaying = false;
+    radioAudio.pause();
+    radioAudio.removeAttribute("src");
+    updateRadioSeekUi(0);
+    updateBatmanRadioUi("No audio tracks");
+  }
+}
+
+function loadAndPlayRadioTrack(index, isAutoStart = false) {
+  if (!BATMAN_RADIO_TRACKS.length) return;
+  radioTrackIdx = ((index % BATMAN_RADIO_TRACKS.length) + BATMAN_RADIO_TRACKS.length) % BATMAN_RADIO_TRACKS.length;
+  const track = BATMAN_RADIO_TRACKS[radioTrackIdx];
+  const token = ++radioLoadToken;
+  radioIsPlaying = true;
+  updateRadioSeekUi(0);
+  updateBatmanRadioUi();
+  syncBatmanRadioVolume();
+  radioAudio.src = track.src;
+  radioAudio.currentTime = 0;
+  radioAudio.play().then(() => {
+    if (token === radioLoadToken) {
+      radioSkipCount = 0;
+    }
+  }).catch((err) => {
+    if (isAutoStart && err && err.name === "NotAllowedError") {
+      // Browser blocked unmuted autoplay before first gesture — wait for first click/key
+      radioIsPlaying = false;
+      updateBatmanRadioUi();
+      armRadioAutoStartOnGesture();
+      return;
+    }
+    handleRadioTrackFailure(token);
+  });
+}
+
+let radioGestureArmed = false;
+function armRadioAutoStartOnGesture() {
+  if (radioGestureArmed || radioUserStopped) return;
+  radioGestureArmed = true;
+  const startOnGesture = (event) => {
+    cleanup();
+    if (radioUserStopped || radioIsPlaying) return;
+    if (event.target && DOM.batmanRadio && DOM.batmanRadio.contains(event.target)) return;
+    if (DOM.videoModal && DOM.videoModal.classList.contains("video-modal--open")) return;
+    radioSkipCount = 0;
+    if (radioAudio.getAttribute("src")) {
+      radioIsPlaying = true;
+      syncBatmanRadioVolume();
+      updateBatmanRadioUi();
+      radioAudio.play().catch(() => loadAndPlayRadioTrack(radioTrackIdx));
+    } else {
+      loadAndPlayRadioTrack(radioTrackIdx);
+    }
+  };
+  const cleanup = () => {
+    radioGestureArmed = false;
+    window.removeEventListener("pointerdown", startOnGesture);
+    window.removeEventListener("keydown", startOnGesture);
+  };
+  window.addEventListener("pointerdown", startOnGesture, { once: true });
+  window.addEventListener("keydown", startOnGesture, { once: true });
+}
+
+function toggleBatmanRadio() {
+  radioPausedByVideo = false;
+  if (radioIsPlaying) {
+    radioUserStopped = true;
+    radioLoadToken += 1;
+    radioAudio.pause();
+    radioIsPlaying = false;
+    updateBatmanRadioUi();
+    return;
+  }
+  radioUserStopped = false;
+  if (radioAudio.getAttribute("src") && radioAudio.readyState >= 2) {
+    radioIsPlaying = true;
+    syncBatmanRadioVolume();
+    radioAudio.play().catch(() => {
+      radioSkipCount = 0;
+      loadAndPlayRadioTrack(radioTrackIdx);
+    });
+    updateBatmanRadioUi();
+  } else {
+    radioSkipCount = 0;
+    loadAndPlayRadioTrack(radioTrackIdx);
+  }
+}
+
+function nextBatmanRadioTrack(autoPlay = true) {
+  radioPausedByVideo = false;
+  radioUserStopped = false;
+  radioSkipCount = 0;
+  const nextIdx = (radioTrackIdx + 1) % BATMAN_RADIO_TRACKS.length;
+  if (autoPlay || radioIsPlaying) {
+    loadAndPlayRadioTrack(nextIdx);
+  } else {
+    radioTrackIdx = nextIdx;
+    updateRadioSeekUi(0);
+    updateBatmanRadioUi();
+  }
+}
+
+function pauseRadioForVideo() {
+  if (radioIsPlaying && !radioAudio.paused) {
+    radioAudio.pause();
+    radioPausedByVideo = true;
+    radioIsPlaying = false;
+    updateBatmanRadioUi();
+  }
+}
+
+function resumeRadioAfterVideo() {
+  if (radioPausedByVideo) {
+    radioPausedByVideo = false;
+    radioIsPlaying = true;
+    syncBatmanRadioVolume();
+    radioAudio.play().catch(() => {});
+    updateBatmanRadioUi();
+  }
+}
+
+radioAudio.addEventListener("timeupdate", () => {
+  if (radioIsSeeking) return;
+  if (Number.isFinite(radioAudio.duration) && radioAudio.duration > 0) {
+    updateRadioSeekUi(radioAudio.currentTime / radioAudio.duration);
+  }
+});
+radioAudio.addEventListener("ended", () => {
+  if (radioIsPlaying) {
+    nextBatmanRadioTrack(true);
+  }
+});
+updateBatmanRadioUi();
+loadAndPlayRadioTrack(radioTrackIdx, true);
+
+// ---------- Secret Achievements System ----------
+const ACH_STORAGE_KEY = "playerki_achievements_v1";
+const unlockedAchievements = loadUnlockedAchievements();
+
+function loadUnlockedAchievements() {
+  try {
+    const raw = window.localStorage.getItem(ACH_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveUnlockedAchievements() {
+  try {
+    window.localStorage.setItem(ACH_STORAGE_KEY, JSON.stringify([...unlockedAchievements]));
+  } catch {
+    // Ignore storage errors on restricted origins
+  }
+}
+
+function playAchievementChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!smokeAudioCtx) smokeAudioCtx = new AudioCtx();
+    if (smokeAudioCtx.state === "suspended") smokeAudioCtx.resume();
+
+    const now = smokeAudioCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, i) => {
+      const osc = smokeAudioCtx.createOscillator();
+      const gain = smokeAudioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + i * 0.075);
+      gain.gain.setValueAtTime(0.0001, now + i * 0.075);
+      gain.gain.linearRampToValueAtTime(0.11, now + i * 0.075 + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.42);
+      osc.connect(gain);
+      gain.connect(smokeAudioCtx.destination);
+      osc.start(now + i * 0.075);
+      osc.stop(now + i * 0.075 + 0.45);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+function renderAchievementsHud() {
+  if (DOM.achCount) {
+    DOM.achCount.textContent = `${unlockedAchievements.size}/${ACHIEVEMENTS.length}`;
+  }
+  if (!DOM.achList) return;
+  DOM.achList.innerHTML = ACHIEVEMENTS.map((ach) => {
+    const done = unlockedAchievements.has(ach.id);
+    return `
+      <div class="ach-item${done ? " ach-item--unlocked" : ""}">
+        <div class="ach-item__icon">${done ? ach.icon : "🔒"}</div>
+        <div class="ach-item__text">
+          <span class="ach-item__title">${done ? ach.title : "???"}</span>
+          <span class="ach-item__desc">${done ? ach.desc : ach.hint}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function showAchievementToast(ach) {
+  if (!DOM.achToastStack) return;
+  const toast = document.createElement("div");
+  toast.className = "ach-toast";
+  toast.innerHTML = `
+    <div class="ach-toast__icon">${ach.icon}</div>
+    <div class="ach-toast__body">
+      <span class="ach-toast__kicker">НАЙДЕНО ПАСХАЛОК · ${unlockedAchievements.size}/${ACHIEVEMENTS.length}</span>
+      <span class="ach-toast__title">${ach.title}</span>
+      <span class="ach-toast__desc">${ach.desc}</span>
+    </div>
+  `;
+  DOM.achToastStack.appendChild(toast);
+  window.requestAnimationFrame(() => {
+    toast.classList.add("ach-toast--visible");
+  });
+
+  window.setTimeout(() => {
+    toast.classList.remove("ach-toast--visible");
+    toast.classList.add("ach-toast--leaving");
+    window.setTimeout(() => toast.remove(), 320);
+  }, 4200);
+}
+
+function unlockAchievement(id) {
+  const ach = ACHIEVEMENTS.find((item) => item.id === id);
+  if (!ach || unlockedAchievements.has(id)) return;
+  unlockedAchievements.add(id);
+  saveUnlockedAchievements();
+  renderAchievementsHud();
+  playAchievementChime();
+  showAchievementToast(ach);
+}
+
+function resetAchievements() {
+  unlockedAchievements.clear();
+  saveUnlockedAchievements();
+  renderAchievementsHud();
+}
+
+renderAchievementsHud();
+
 function openComicWithSmoke(playerId) {
   playSmokeTransition(() => openComicModal(playerId));
 }
@@ -1091,8 +1533,49 @@ function openComicModal(playerId) {
 }
 
 function closeComicModal() {
+  stopVoiceLine();
   DOM.comicModal.classList.remove("comic-modal--open");
   DOM.comicModal.setAttribute("aria-hidden", "true");
+}
+
+function renderComicHotspots() {
+  if (!DOM.comicHotspotMap) return;
+  DOM.comicHotspotMap.innerHTML = "";
+  const pageNum = activeComicPage + 1;
+  const spots = activeComicPlayer?.comicHotspots?.[pageNum] || [];
+  if (!spots.length) {
+    DOM.comicHotspotMap.removeAttribute("viewBox");
+    return;
+  }
+  DOM.comicHotspotMap.setAttribute("viewBox", spots[0].viewBox || "0 0 2688 1512");
+  spots.forEach((spot) => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "comic-hotspot");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", spot.ariaLabel || "Play comic voice line");
+
+    const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+    poly.setAttribute("class", "comic-hotspot__shape");
+    poly.setAttribute("points", spot.points);
+    g.appendChild(poly);
+
+    const trigger = (event) => {
+      event.stopPropagation();
+      playVoiceLine(spot.sound, g, spot.volume ?? 1.0);
+      if (spot.achievementId) {
+        unlockAchievement(spot.achievementId);
+      }
+    };
+    g.addEventListener("click", trigger);
+    g.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        trigger(event);
+      }
+    });
+    DOM.comicHotspotMap.appendChild(g);
+  });
 }
 
 function stepComicPage(delta) {
@@ -1101,6 +1584,7 @@ function stepComicPage(delta) {
   if (!pages.length) return;
   const next = activeComicPage + delta;
   if (next < 0 || next >= pages.length) return;
+  stopVoiceLine();
   activeComicPage = next;
   renderComicPage(delta > 0 ? 1 : -1);
 }
@@ -1110,8 +1594,10 @@ function renderComicPage(direction = 0) {
   DOM.comicPagesList.innerHTML = "";
 
   if (!pages.length) {
+    if (DOM.comicFrame) DOM.comicFrame.hidden = true;
     DOM.comicPageImg.hidden = true;
     DOM.comicPageImg.removeAttribute("src");
+    if (DOM.comicHotspotMap) DOM.comicHotspotMap.innerHTML = "";
     DOM.comicEmpty.hidden = false;
     DOM.comicPrevBtn.disabled = true;
     DOM.comicNextBtn.disabled = true;
@@ -1119,13 +1605,17 @@ function renderComicPage(direction = 0) {
   }
 
   DOM.comicEmpty.hidden = true;
+  if (DOM.comicFrame) {
+    DOM.comicFrame.hidden = false;
+    DOM.comicFrame.classList.remove("comic-reader__img--next", "comic-reader__img--prev");
+  }
   DOM.comicPageImg.hidden = false;
-  DOM.comicPageImg.classList.remove("comic-reader__img--next", "comic-reader__img--prev");
   DOM.comicPageImg.src = pages[activeComicPage];
-  if (direction !== 0) {
+  renderComicHotspots();
+  if (direction !== 0 && DOM.comicFrame) {
     playNextPageSound();
-    void DOM.comicPageImg.offsetWidth;
-    DOM.comicPageImg.classList.add(direction > 0 ? "comic-reader__img--next" : "comic-reader__img--prev");
+    void DOM.comicFrame.offsetWidth;
+    DOM.comicFrame.classList.add(direction > 0 ? "comic-reader__img--next" : "comic-reader__img--prev");
   }
   DOM.comicPrevBtn.disabled = activeComicPage === 0;
   DOM.comicNextBtn.disabled = activeComicPage >= pages.length - 1;
@@ -1137,6 +1627,7 @@ function renderComicPage(direction = 0) {
     btn.textContent = String(idx + 1);
     btn.addEventListener("click", () => {
       if (idx === activeComicPage) return;
+      stopVoiceLine();
       const dir = idx > activeComicPage ? 1 : -1;
       activeComicPage = idx;
       renderComicPage(dir);

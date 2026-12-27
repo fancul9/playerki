@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PLAYERKI</title>
+  <link rel="icon" type="image/png" href="./favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
@@ -11,20 +12,27 @@
 </head>
 <body class="is-home">
   <header class="topbar">
-    <div class="topbar__left" aria-hidden="true"></div>
-    <button id="brandHomeBtn" class="brand" type="button" aria-label="Go to home">
-      <svg class="brand__bat" viewBox="0 0 64 30" fill="currentColor" aria-hidden="true">
-        <path d="M32 29c-2.6-5.2-6.8-8.2-11.8-8.6-2.8 2.6-6.2 4.2-10.4 4.6C5.5 21 2.2 15.6 0 9c5.2 2.4 9.8 2.1 13.6-1.2 1.8-1.6 3-3.6 3.8-5.8 1.5 3.3 4.3 5.2 8.2 5.2 1.2 0 2.3-.2 3.2-.6L30 2l2 4.2L34 2l1.2 4.6c.9.4 2 .6 3.2.6 3.9 0 6.7-1.9 8.2-5.2.8 2.2 2 4.2 3.8 5.8C54.2 11.1 58.8 11.4 64 9c-2.2 6.6-5.5 12-9.8 16-4.2-.4-7.6-2-10.4-4.6-5 .4-9.2 3.4-11.8 8.6z"/>
-      </svg>
-      <h1>PLAYERKI</h1>
+    <div class="topbar__left">
+      <div class="ach-hud">
+        <button id="achToggleBtn" class="ach-pill" type="button" aria-expanded="false" aria-controls="achPanel" title="Пасхалки">
+          <span class="ach-pill__icon" aria-hidden="true">🏆</span>
+          <span>Пасхалки</span>
+          <span id="achCount" class="ach-pill__count">0/5</span>
+        </button>
+        <div id="achPanel" class="ach-panel" hidden>
+          <div class="ach-panel__head">
+            <span>ПАСХАЛКИ</span>
+            <button id="achResetBtn" class="ach-panel__reset" type="button">Скинути</button>
+          </div>
+          <div id="achList" class="ach-panel__list"></div>
+        </div>
+      </div>
+    </div>
+    <button id="brandHomeBtn" class="brand" type="button" aria-label="PLAYERKI Home">
+      <img class="brand__bat" src="./bat_logo.png" alt="PLAYERKI">
     </button>
     <nav class="tabs">
-      <button id="draftsTabBtn" class="tab" type="button">
-        <svg class="tab__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M3 5h8v6H3V5zm10 0h8v6h-8V5zM3 13h8v6H3v-6zm10 0h8v6h-8v-6z"/>
-        </svg>
-        <span>Drafts</span>
-      </button>
+      <button id="draftsTabBtn" class="tab" type="button">Drafts</button>
     </nav>
   </header>
 
@@ -33,10 +41,10 @@
     <main id="draftsView" class="drafts">
       <section class="matchbar">
         <div class="player player--you">
-          <div class="crop crop--avatar"><img src="./batman.jpg" alt="Your avatar"></div>
+          <div class="crop crop--avatar"><img src="./elisei.jpg" alt="Elisei"></div>
           <div class="player__info">
             <span class="player__tag">Radiant</span>
-            <strong class="player__nick">Igroki_Batman</strong>
+            <strong class="player__nick">Elisei</strong>
           </div>
         </div>
 
@@ -54,9 +62,9 @@
         <div class="player player--opponent">
           <div class="player__info player__info--right">
             <span class="player__tag">Dire</span>
-            <strong class="player__nick" id="opponentNick">Waiting for opponent...</strong>
+            <strong class="player__nick" id="opponentNick">Риба</strong>
           </div>
-          <div class="crop crop--avatar crop--empty"><span>?</span></div>
+          <div class="crop crop--avatar"><img src="./vetmo.jpg" alt="Риба"></div>
         </div>
       </section>
 
@@ -103,7 +111,7 @@
             <circle class="batman-zone__shape" cx="808" cy="112" r="64" />
             <text class="batman-zone__label" x="808" y="38" text-anchor="middle">HIGHLIGHTS</text>
           </g>
-          <g class="batman-zone batman-zone--decor" aria-label="Jonta">
+          <g class="batman-zone batman-zone--decor" data-achievement="jonta" aria-label="Jonta">
             <polygon class="batman-zone__shape" points="1,357 7,355 11,351 12,347 7,344 15,343 19,333 26,337 33,337 34,348 42,351 37,355 35,355 34,355 33,356 33,357 37,368 31,384 37,406 32,414 33,416 33,417 31,422 33,427 0,424 1,369 0,357" />
             <text class="batman-zone__label" x="14" y="322" text-anchor="start">JONTA</text>
           </g>
@@ -135,7 +143,7 @@
             <polygon class="batman-zone__shape" points="351.4,532.7 359.4,494.6 368.4,471.1 397.5,407.5 418.5,342.8 423.5,320.8 422,315.3 425.6,315.3 426.5,312.3 418.5,307.2 414.6,298.6 420.5,301 423.9,301.4 420.2,295.3 415.9,292.1 410.3,283 409,274.9 414,280.2 417,281.7 416.1,277.1 412.6,269.8 413.1,257.2 425.2,222.7 442.8,196.4 454.9,191.7 455.8,189.7 458.6,188.9 465.3,183.7 470.1,184.8 473.6,183.2 475.7,173.2 473.8,169.6 474.5,158.1 475.8,149.2 480.3,130.7 485.3,118.8 485.1,138.4 494.8,137 504.1,139.9 507.6,120.6 512.6,142.9 513.3,156.5 513.5,165.4 510.9,173 518,171.1 524.7,168.9 530.8,166.8 534.3,168.3 536.5,173 531,179.3 525.6,180.4 520.4,181.1 513.1,182.2 510.7,183.7 510.9,187.3 513.9,189.1 515.2,191.2 520,191 525,194.7 532.8,199.5 534.5,202.7 537.5,204.9 546.6,214.7 557.5,236.4 562.3,250.9 567.5,267.8 569,273.7 571.6,279.7 575.3,273.6 577,284 575.9,287.3 577.2,291.6 579.8,291.7 581.3,285.3 583.3,294.7 583.1,300.7 583.3,304.2 587.8,297.9 588.5,306.4 590,310.3 592.2,312.5 590.7,315.9 594.1,315.7 593.3,318.8 594.3,323.1 598,325.5 598,328.5 598.3,331.3 601.1,332.9 602.2,335.4 603.2,337.8 605.4,340.4 606.5,343.9 608,347.1 611.5,347.4 610.2,351.3 611.7,353.2 615.6,355.4 614.3,358.9 616.7,361.9 619.7,363.9 618.6,367.1 620.8,368.6 623.4,369.7 621.5,372.3 624.1,375.1 624.9,378.8 628,379.8 628,385.3 630.6,389.6 632.1,392.6 635.4,394.6 633.4,397.5 635.8,400.3 637.3,404 634.7,405.8 633.6,408.8 633.8,412.4 630.8,410.2 628.8,413.5 626.5,412.2 626.4,417 624,414.2 618.7,413.9 615.5,413.6 614.8,410.1 611.2,408.7 611.8,404.9 609,402.9 608.5,399.9 604.4,399.5 606.4,395.1 600.9,393.1 602.5,389.5 598.9,386.6 596.2,385.7 598.8,382.9 594.4,379.9 595.9,377.5 590.2,374.6 592.8,372.6 586.8,366.9 588.5,364.7 583.2,360.4 585.7,358 583.4,355.5 576.7,353.4 580.4,350.1 576.7,348.4 578.4,345.7 574.3,344.7 575.7,341.6 569.2,339.9 584.1,372 611.1,427 633,479.3 643.1,508 647.5,537 636.1,519.5 618.2,499.2 605.7,492.1 597.9,503.6 598.3,512 606.4,517.1 615.8,520.8 619.2,527.9 619.5,533 592.5,535 572.3,533.3 556.8,531.9 554.7,523.8 552.7,520.8 551.7,515.4 548,510.3 550.4,507.3 548.7,504.6 545.6,499.9 547.3,496.5 533.8,488.4 527.1,496.8 515.9,512.4 508.2,503.3 498,490.4 494,485 481.5,494.2 474.4,504.9 468,497.5 458.6,491.1 449.5,486.1 444.7,491.5 442,496.8 440.3,500.2 439.7,507 437,513 433.9,515.4 433.3,522.8 433.6,527.9 433.3,531.6 423.8,532.6 402.6,534.3 373.2,534 372.5,529.6 374.5,526.9 374.5,523.8 381.3,519.8 389.7,518.1 391.4,514.7 395.1,512.4 397.2,508.3 393.8,504.6 395.1,499.9 397.8,493.5 382.6,508 381.3,498.5 364.1,514.7" />
             <text class="batman-zone__label" x="496" y="106" text-anchor="middle">FANCUL</text>
           </g>
-          <g class="batman-zone batman-zone--decor" aria-label="dolkipopki">
+          <g class="batman-zone batman-zone--decor" data-achievement="dolkipopki" aria-label="dolkipopki">
             <polygon class="batman-zone__shape" points="923.8,461.9 928,456.9 939,452.7 942.5,451.3 941.1,446.4 945.4,443.5 950.3,441.5 956.4,441 958.7,444.1 962.8,445 974.7,442.6 980.8,443.3 983.4,446.9 984.6,449.7 976.9,453.5 974.5,456.2 981.5,457.4 986.5,458.1 986.2,462.4 985.8,467.2 984,469.5 983.5,480.2 983,498.8 983,514 983.4,522.5 976.3,526.2 961,528 947.3,527.5 937.3,524.9 932.9,500 929.9,476.3 929.3,469.8 926.1,466.5" />
             <text class="batman-zone__label" x="978" y="428" text-anchor="end">DOLKIPOPKI</text>
           </g>
@@ -152,7 +160,8 @@
       <div class="video-frame__head">
         <span id="clipTitle" class="video-frame__title">CLIP #1</span>
         <div class="video-frame__head-actions">
-          <button id="clipRandomBtn" class="video-btn" type="button">Random</button>
+          <button id="clipPrevBtn" class="video-btn" type="button" aria-label="Previous clip">← Prev</button>
+          <button id="clipNextBtn" class="video-btn" type="button" aria-label="Next clip">Next →</button>
           <button id="clipCloseBtn" class="video-btn video-btn--close" type="button" aria-label="Close">✕</button>
         </div>
       </div>
@@ -183,7 +192,10 @@
         <button id="comicCloseBtn" class="video-btn video-btn--close" type="button" aria-label="Close">✕</button>
       </div>
       <div class="comic-reader__stage">
-        <img id="comicPageImg" class="comic-reader__img" src="" alt="Comic page">
+        <div id="comicFrame" class="comic-reader__frame">
+          <img id="comicPageImg" class="comic-reader__img" src="" alt="Comic page">
+          <svg id="comicHotspotMap" class="comic-hotspot-map" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
         <div id="comicEmpty" class="comic-reader__empty">STORY COMING SOON</div>
       </div>
       <div class="comic-reader__pager">
@@ -198,6 +210,31 @@
     <canvas id="smokeCanvas" class="smoke-canvas"></canvas>
   </div>
 
+  <aside id="batmanRadio" class="batman-radio" aria-label="Batman Radio">
+    <div class="batman-radio__row">
+      <div class="batman-radio__badge" aria-hidden="true">
+        <svg viewBox="0 0 120 56" fill="currentColor">
+          <path d="M60,12 L55,4 L52,16 C47,17 42,14 39,8 C32,12 18,12 2,8 C8,22 16,32 26,38 C32,33 38,33 43,39 C49,36 55,41 60,52 C65,41 71,36 77,39 C82,33 88,33 94,38 C104,32 112,22 118,8 C102,12 88,12 81,8 C78,14 73,17 68,16 L65,4 Z"/>
+        </svg>
+      </div>
+      <div class="batman-radio__meta">
+        <span class="batman-radio__tag">BATMAN RADIO</span>
+        <span id="radioTrackTitle" class="batman-radio__title">Batman Theme #1</span>
+      </div>
+      <div class="batman-radio__actions">
+        <button id="radioToggleBtn" class="batman-radio__btn" type="button" aria-label="Play or pause radio" title="Play / Pause">▶</button>
+        <button id="radioNextBtn" class="batman-radio__btn" type="button" aria-label="Next track" title="Next track">⏭</button>
+        <input id="radioVolume" class="batman-radio__vol" type="range" min="0" max="1" step="0.02" value="0.16" aria-label="Radio volume">
+      </div>
+    </div>
+    <div class="batman-radio__seek-wrap">
+      <input id="radioSeek" class="batman-radio__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek track">
+    </div>
+  </aside>
+
+  <div id="achToastStack" class="ach-toast-stack" aria-live="polite"></div>
+
+  <video id="radioPlayer" class="sr-only" playsinline preload="none"></video>
   <video id="voiceLinePlayer" class="sr-only" playsinline></video>
 
   <script src="./app.js"></script>

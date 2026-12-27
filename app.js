@@ -1147,15 +1147,17 @@ function renderProfiles() {
             ${voiceMarkup}
           </div>
           <div class="profile-card__nav">
-            <button class="profile-nav-btn" type="button" data-nav-prev ${prevPlayer ? "" : "disabled"}>↑ Top</button>
-            <button class="profile-nav-btn" type="button" data-nav-next ${nextPlayer ? "" : "disabled"}>↓ Bottom</button>
-            <button class="profile-nav-btn profile-nav-btn--top" type="button" data-jump-top>Main Page</button>
+            <button class="profile-nav-btn" type="button" data-nav-prev ${prevPlayer ? "" : "disabled"}>↑ Вверх</button>
+            <button class="profile-nav-btn" type="button" data-nav-next ${nextPlayer ? "" : "disabled"}>↓ Вниз</button>
+            <button class="profile-nav-btn profile-nav-btn--top" type="button" data-jump-top>Мейн логово</button>
           </div>
         </div>
       </article>
     `;
 
-    screen.querySelector("[data-story]").addEventListener("click", () => {
+    const storyBtn = screen.querySelector("[data-story]");
+    storyBtn.addEventListener("pointerenter", () => preloadComicPages(player), { once: true });
+    storyBtn.addEventListener("click", () => {
       stopVoiceLine();
       openComicWithSmoke(player.id);
     });
@@ -1221,7 +1223,7 @@ let radioLoadToken = 0;
 let radioIsSeeking = false;
 let radioUserStopped = false;
 
-const RADIO_MASTER_GAIN = 0.84;
+const RADIO_MASTER_GAIN = 0.70;
 
 function syncBatmanRadioVolume() {
   const base = (DOM.radioVolume ? Number(DOM.radioVolume.value) : 0.16) * RADIO_MASTER_GAIN;
@@ -1515,7 +1517,51 @@ function resetAchievements() {
 
 renderAchievementsHud();
 
+const comicImageCache = new Map();
+let comicRenderToken = 0;
+
+function ensureComicImageLoaded(url) {
+  if (!url) return Promise.resolve();
+  const cached = comicImageCache.get(url);
+  if (cached) return cached.promise;
+
+  const img = new Image();
+  img.decoding = "async";
+  const entry = { img, loaded: false, promise: null };
+  entry.promise = new Promise((resolve) => {
+    const finish = () => {
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {}).finally(() => {
+          entry.loaded = true;
+          resolve(img);
+        });
+      } else {
+        entry.loaded = true;
+        resolve(img);
+      }
+    };
+    img.onload = finish;
+    img.onerror = () => {
+      entry.loaded = true;
+      resolve(img);
+    };
+    img.src = url;
+    if (img.complete && img.naturalWidth > 0) {
+      finish();
+    }
+  });
+  comicImageCache.set(url, entry);
+  return entry.promise;
+}
+
+function preloadComicPages(player) {
+  const pages = player?.comicPages || [];
+  pages.forEach((url) => ensureComicImageLoaded(url));
+}
+
 function openComicWithSmoke(playerId) {
+  const player = SQUAD_PLAYERS.find((entry) => entry.id === playerId);
+  if (player) preloadComicPages(player);
   playSmokeTransition(() => openComicModal(playerId));
 }
 
@@ -1525,6 +1571,7 @@ function openComicModal(playerId) {
 
   activeComicPlayer = player;
   activeComicPage = 0;
+  preloadComicPages(player);
 
   DOM.comicTitle.textContent = `${player.name.toUpperCase()} — STORY`;
   renderComicPage(0);
@@ -1533,6 +1580,7 @@ function openComicModal(playerId) {
 }
 
 function closeComicModal() {
+  comicRenderToken += 1;
   stopVoiceLine();
   DOM.comicModal.classList.remove("comic-modal--open");
   DOM.comicModal.setAttribute("aria-hidden", "true");
@@ -1592,9 +1640,13 @@ function stepComicPage(delta) {
 function renderComicPage(direction = 0) {
   const pages = activeComicPlayer?.comicPages || [];
   DOM.comicPagesList.innerHTML = "";
+  const token = ++comicRenderToken;
 
   if (!pages.length) {
-    if (DOM.comicFrame) DOM.comicFrame.hidden = true;
+    if (DOM.comicFrame) {
+      DOM.comicFrame.hidden = true;
+      DOM.comicFrame.classList.remove("comic-reader__frame--loading");
+    }
     DOM.comicPageImg.hidden = true;
     DOM.comicPageImg.removeAttribute("src");
     if (DOM.comicHotspotMap) DOM.comicHotspotMap.innerHTML = "";
@@ -1605,18 +1657,6 @@ function renderComicPage(direction = 0) {
   }
 
   DOM.comicEmpty.hidden = true;
-  if (DOM.comicFrame) {
-    DOM.comicFrame.hidden = false;
-    DOM.comicFrame.classList.remove("comic-reader__img--next", "comic-reader__img--prev");
-  }
-  DOM.comicPageImg.hidden = false;
-  DOM.comicPageImg.src = pages[activeComicPage];
-  renderComicHotspots();
-  if (direction !== 0 && DOM.comicFrame) {
-    playNextPageSound();
-    void DOM.comicFrame.offsetWidth;
-    DOM.comicFrame.classList.add(direction > 0 ? "comic-reader__img--next" : "comic-reader__img--prev");
-  }
   DOM.comicPrevBtn.disabled = activeComicPage === 0;
   DOM.comicNextBtn.disabled = activeComicPage >= pages.length - 1;
 
@@ -1634,6 +1674,35 @@ function renderComicPage(direction = 0) {
     });
     DOM.comicPagesList.appendChild(btn);
   });
+
+  const targetUrl = pages[activeComicPage];
+  const cached = comicImageCache.get(targetUrl);
+
+  const commitPage = () => {
+    if (token !== comicRenderToken) return;
+    if (DOM.comicFrame) {
+      DOM.comicFrame.hidden = false;
+      DOM.comicFrame.classList.remove("comic-reader__frame--loading", "comic-reader__img--next", "comic-reader__img--prev");
+    }
+    DOM.comicPageImg.hidden = false;
+    DOM.comicPageImg.src = targetUrl;
+    renderComicHotspots();
+    if (direction !== 0 && DOM.comicFrame) {
+      playNextPageSound();
+      void DOM.comicFrame.offsetWidth;
+      DOM.comicFrame.classList.add(direction > 0 ? "comic-reader__img--next" : "comic-reader__img--prev");
+    }
+  };
+
+  if (cached && cached.loaded) {
+    commitPage();
+  } else {
+    if (DOM.comicFrame) {
+      DOM.comicFrame.hidden = false;
+      DOM.comicFrame.classList.add("comic-reader__frame--loading");
+    }
+    ensureComicImageLoaded(targetUrl).then(commitPage);
+  }
 }
 
 function scrollToPlayerProfile(playerId) {

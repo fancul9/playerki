@@ -1140,6 +1140,10 @@ body.is-home .home-view { display: block; }
   line-height: 0;
   transform-origin: center center;
   will-change: transform, opacity;
+  transition: opacity 0.14s ease;
+}
+.comic-reader__frame--loading {
+  opacity: 0.45;
 }
 .comic-reader__frame[hidden] { display: none; }
 .comic-reader__img {

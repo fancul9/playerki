@@ -1039,8 +1039,50 @@ function closeVideoModal() {
 
 let activeProfileTimer = null;
 let activeVoiceBtn = null;
+let activeVoiceMedia = null;
+const voiceMediaCache = new Map();
+
+function getOrCreateVoiceMedia(src) {
+  if (!src) return null;
+  const cached = voiceMediaCache.get(src);
+  if (cached) return cached;
+  const isMp4 = /\.mp4(\?|$)/i.test(src);
+  const el = isMp4 ? document.createElement("video") : new Audio();
+  el.preload = "auto";
+  if (isMp4) {
+    el.playsInline = true;
+    el.className = "sr-only";
+    document.body.appendChild(el);
+  }
+  el.src = src;
+  voiceMediaCache.set(src, el);
+  return el;
+}
+
+function preloadVoiceLines() {
+  const urls = new Set();
+  SQUAD_PLAYERS.forEach((p) => {
+    if (p.voiceLine) urls.add(p.voiceLine);
+    if (p.secretHotspot?.sound) urls.add(p.secretHotspot.sound);
+    if (p.comicHotspots) {
+      Object.values(p.comicHotspots).forEach((list) => {
+        list.forEach((spot) => { if (spot.sound) urls.add(spot.sound); });
+      });
+    }
+  });
+  urls.forEach((url) => {
+    const el = getOrCreateVoiceMedia(url);
+    if (el) el.load();
+  });
+}
 
 function stopVoiceLine() {
+  if (activeVoiceMedia) {
+    activeVoiceMedia.pause();
+    activeVoiceMedia.currentTime = 0;
+    activeVoiceMedia.onended = null;
+    activeVoiceMedia = null;
+  }
   if (DOM.voiceLinePlayer) {
     DOM.voiceLinePlayer.pause();
     DOM.voiceLinePlayer.currentTime = 0;
@@ -1053,12 +1095,15 @@ function stopVoiceLine() {
 }
 
 function playVoiceLine(src, btn, volume = 0.84) {
-  if (!DOM.voiceLinePlayer || !src) return;
-  const wasSamePlaying = activeVoiceBtn === btn && !DOM.voiceLinePlayer.paused;
+  if (!src) return;
+  const media = getOrCreateVoiceMedia(src) || DOM.voiceLinePlayer;
+  if (!media) return;
+  const wasSamePlaying = activeVoiceBtn === btn && activeVoiceMedia === media && !media.paused;
   stopVoiceLine();
   if (wasSamePlaying) return;
 
   activeVoiceBtn = btn;
+  activeVoiceMedia = media;
   if (btn.classList.contains("profile-hotspot")) {
     btn.classList.add("profile-hotspot--playing");
   } else if (btn.classList.contains("comic-hotspot")) {
@@ -1067,11 +1112,17 @@ function playVoiceLine(src, btn, volume = 0.84) {
     btn.classList.add("voiceline-btn--playing");
   }
   setRadioDucked(true);
-  DOM.voiceLinePlayer.src = src;
-  DOM.voiceLinePlayer.volume = Math.max(0, Math.min(1, Number(volume) || 0.84));
-  DOM.voiceLinePlayer.onended = () => stopVoiceLine();
-  DOM.voiceLinePlayer.play().catch(() => stopVoiceLine());
+  if (media === DOM.voiceLinePlayer) {
+    media.src = src;
+  } else {
+    try { media.currentTime = 0; } catch {}
+  }
+  media.volume = Math.max(0, Math.min(1, Number(volume) || 0.84));
+  media.onended = () => stopVoiceLine();
+  media.play().catch(() => stopVoiceLine());
 }
+
+window.setTimeout(preloadVoiceLines, 800);
 
 function renderProfiles() {
   DOM.profilesGrid.innerHTML = "";

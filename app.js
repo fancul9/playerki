@@ -167,7 +167,15 @@ const SQUAD_PLAYERS = [
     voiceLine: "./sounds/voices/ataraxia_voice.mp4",
     voiceTitle: "Nice, no light",
     voiceVolume: 0.70,
-    words: ["ЇБАТИ ЇБАТИ ГІБСОН", "misplay after misplay", "не внятно говориш", "працюємо", "я поеду?", "го рош", "лагає", "по 33", "Nysa", "мясо", "у мене"]
+    words: ["ЇБАТИ ЇБАТИ ГІБСОН", "misplay after misplay", "не внятно говориш", "працюємо", "я поеду?", "го рош", "лагає", "по 33", "Nysa", "мясо", "у мене"],
+    comicPages: [
+      "./comics/ataraxia/ataraxia_1.jpeg",
+      "./comics/ataraxia/ataraxia_2.jpeg",
+      "./comics/ataraxia/ataraxia_3.jpeg",
+      "./comics/ataraxia/ataraxia_4.jpeg",
+      "./comics/ataraxia/ataraxia_5.jpeg",
+      "./comics/ataraxia/ataraxia_6.jpeg"
+    ]
   },
   {
     id: "gibson",
@@ -180,7 +188,15 @@ const SQUAD_PLAYERS = [
     voiceLine: "./sounds/voices/gibson_voice.wav",
     voiceTitle: "Паузу, паузу!",
     voiceVolume: 0.90,
-    words: ["владік забери його від мене", "малой, ти стакаєш?", "бізнес кол", "з хрестом", "на нахуй", "братику", "хедсет", "їбати", "підар", "паузу", "у мене"]
+    words: ["владік забери його від мене", "малой, ти стакаєш?", "бізнес кол", "gl next", "з хрестом", "на нахуй", "братику", "хедсет", "їбати", "підар", "паузу", "у мене"],
+    comicPages: [
+      "./comics/gibson/gibson_1.jpeg",
+      "./comics/gibson/gibson_2.jpeg",
+      "./comics/gibson/gibson_3.jpeg",
+      "./comics/gibson/gibson_4.jpeg",
+      "./comics/gibson/gibson_5.jpeg",
+      "./comics/gibson/gibson_6.jpeg"
+    ]
   },
   {
     id: "mevar",
@@ -193,7 +209,14 @@ const SQUAD_PLAYERS = [
     voiceLine: "./sounds/voices/mevar_voice.wav",
     voiceTitle: "да я ебал",
     voiceVolume: 0.90,
-    words: ["я думаю нужно купить mantle of intelligence", "он всеми хуками попал", "го напишем", "(кашель)", "мопс"]
+    words: ["я думаю нужно купить mantle of intelligence", "он всеми хуками попал", "мевар крейзі", "Я школьник", "го напишем", "(кашель)", "мопс", "322"],
+    comicPages: [
+      "./comics/mevar/mevar_1.jpeg",
+      "./comics/mevar/mevar_2.jpeg",
+      "./comics/mevar/mevar_3.jpeg",
+      "./comics/mevar/mevar_4.jpeg",
+      "./comics/mevar/mevar_5.jpeg"
+    ]
   },
   {
     id: "abrikos",
@@ -204,7 +227,9 @@ const SQUAD_PLAYERS = [
     bio: "Chilling on the rooftop block with a fresh apricot in hand.",
     tags: ["178 cm", "19 y.o.", "Apricot"],
     voiceMuted: true,
-    words: ["молодці хлоці", "запізнюсь", "чемпіон", "дякую", "оке"],
+    voiceLine: "./sounds/voices/abrikos_voice.mp3",
+    voiceVolume: 0.85,
+    words: ["молодці хлоці", "запізнюсь", "чемпіон", "Agusha", "дякую", "кеп", "оке"],
     comicPages: [
       "./comics/abrikos/abrikos_1.jpeg",
       "./comics/abrikos/abrikos_2.jpeg",
@@ -223,12 +248,14 @@ const SQUAD_PLAYERS = [
     voiceLine: "./sounds/voices/hon_voice.wav",
     voiceTitle: "ДА НАЖМИ СМОК ПИКОФНИ ГЕРОЯ!",
     voiceVolume: 0.90,
-    words: ["могу на бейне", "анус мірани", "не достаю", "тімбер 5", "маладец", "папа"],
+    words: ["Wanna share tango with me?", "могу на бейне", "анус мірани", "не достаю", "тімбер 5", "маладец", "парні", "тяжело", "рост", "папа"],
     comicPages: [
       "./comics/hon/hon_1.jpeg",
       "./comics/hon/hon_2.jpeg",
       "./comics/hon/hon_3.jpeg",
-      "./comics/hon/hon_4.jpeg"
+      "./comics/hon/hon_4.jpeg",
+      "./comics/hon/hon_5.jpeg",
+      "./comics/hon/hon_6.jpeg"
     ]
   },
   {
@@ -249,7 +276,14 @@ const SQUAD_PLAYERS = [
       "./comics/evlscrm/evil_3.jpeg",
       "./comics/evlscrm/evil_4.jpeg",
       "./comics/evlscrm/evil_5.jpeg"
-    ]
+    ],
+    secretHotspot: {
+      viewBox: "0 0 1664 2496",
+      points: "1202,232 1214,220 1250,208 1310,202 1370,201 1435,204 1482,212 1497,225 1495,238 1489,246 1520,275 1548,312 1567,358 1577,406 1574,455 1559,502 1532,542 1496,574 1485,579 1410,584 1330,588 1235,592 1218,576 1184,544 1156,502 1139,455 1132,406 1140,356 1158,310 1184,272 1212,248 1202,238",
+      sound: "./sounds/vetmo.mp4",
+      volume: 1.0,
+      ariaLabel: "Play Vetmo fishbowl sound"
+    }
   }
 ];
 
@@ -302,8 +336,6 @@ const DOM = {
   clipPlayBtn: document.querySelector("#clipPlayBtn"),
   clipVolume: document.querySelector("#clipVolume"),
   clipPlayers: document.querySelector("#clipPlayers"),
-  nostalgiaPopup: document.querySelector("#nostalgiaPopup"),
-  nostalgiaTrigger: document.querySelector("#nostalgiaTrigger"),
   smokeTransition: document.querySelector("#smokeTransition"),
   smokeCanvas: document.querySelector("#smokeCanvas"),
   comicModal: document.querySelector("#comicModal"),
@@ -336,8 +368,6 @@ const DOM = {
 let lastTick = performance.now();
 let currentView = "home";
 let lastClipId = null;
-let visibleProfileId = null;
-let nostalgiaTimer = null;
 let smokeRafId = null;
 let searchQuery = "";
 let searchOverlayVisible = false;
@@ -348,7 +378,6 @@ setup();
 
 function setup() {
   renderProfiles();
-  setupProfileObserver();
   bindEvents();
   setView("home");
   render();
@@ -421,14 +450,6 @@ function bindEvents() {
         event.preventDefault();
         openRandomClipWithSmoke();
       }
-    });
-  }
-
-  if (DOM.nostalgiaTrigger) {
-    DOM.nostalgiaTrigger.addEventListener("click", () => {
-      const targetPlayer = visibleProfileId;
-      hideNostalgiaPopup();
-      openRandomClipWithSmoke(targetPlayer);
     });
   }
 
@@ -513,14 +534,9 @@ function setView(view) {
     stopVoiceLine();
     closeVideoModal();
     closeComicModal();
-    clearNostalgiaTimer();
-    hideNostalgiaPopup();
   }
   window.scrollTo(0, 0);
   if (isHome) {
-    visibleProfileId = null;
-    clearNostalgiaTimer();
-    hideNostalgiaPopup();
     clearSearch(true);
   }
 }
@@ -799,8 +815,6 @@ function playSmokeTransition(onPeak) {
 
 function openRandomClipWithSmoke(preferredPlayerId = null) {
   stopVoiceLine();
-  clearNostalgiaTimer();
-  hideNostalgiaPopup();
   playSmokeTransition(() => openRandomClip(preferredPlayerId, 1000));
 }
 
@@ -882,75 +896,6 @@ function closeVideoModal() {
   DOM.clipVideo.pause();
   DOM.videoModal.classList.remove("video-modal--open");
   DOM.videoModal.setAttribute("aria-hidden", "true");
-  if (currentView === "home" && visibleProfileId) {
-    scheduleNostalgiaPopup();
-  }
-}
-
-function setupProfileObserver() {
-  const screens = document.querySelectorAll(".profile-screen");
-  if (!screens.length || typeof IntersectionObserver === "undefined") {
-    return;
-  }
-
-  const visibility = new Map();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const playerId = entry.target.id.replace(/^profile-/, "");
-        visibility.set(playerId, entry.isIntersecting ? entry.intersectionRatio : 0);
-      });
-
-      let bestId = null;
-      let bestRatio = 0.45;
-      visibility.forEach((ratio, id) => {
-        if (ratio > bestRatio) {
-          bestRatio = ratio;
-          bestId = id;
-        }
-      });
-
-      if (bestId !== visibleProfileId) {
-        visibleProfileId = bestId;
-        clearNostalgiaTimer();
-        hideNostalgiaPopup();
-        if (currentView === "home" && visibleProfileId && !DOM.videoModal.classList.contains("video-modal--open")) {
-          scheduleNostalgiaPopup();
-        }
-      }
-    },
-    { threshold: [0, 0.45, 0.7] }
-  );
-
-  screens.forEach((screen) => observer.observe(screen));
-}
-
-function scheduleNostalgiaPopup() {
-  clearNostalgiaTimer();
-  const delayMs = 15000 + Math.floor(Math.random() * 15001);
-  nostalgiaTimer = window.setTimeout(() => {
-    nostalgiaTimer = null;
-    if (currentView === "home" && visibleProfileId && !DOM.videoModal.classList.contains("video-modal--open")) {
-      showNostalgiaPopup();
-    }
-  }, delayMs);
-}
-
-function clearNostalgiaTimer() {
-  if (nostalgiaTimer) {
-    window.clearTimeout(nostalgiaTimer);
-    nostalgiaTimer = null;
-  }
-}
-
-function showNostalgiaPopup() {
-  DOM.nostalgiaPopup.classList.add("nostalgia-popup--visible");
-  DOM.nostalgiaPopup.setAttribute("aria-hidden", "false");
-}
-
-function hideNostalgiaPopup() {
-  DOM.nostalgiaPopup.classList.remove("nostalgia-popup--visible");
-  DOM.nostalgiaPopup.setAttribute("aria-hidden", "true");
 }
 
 let activeProfileTimer = null;
@@ -962,7 +907,7 @@ function stopVoiceLine() {
     DOM.voiceLinePlayer.currentTime = 0;
   }
   if (activeVoiceBtn) {
-    activeVoiceBtn.classList.remove("voiceline-btn--playing");
+    activeVoiceBtn.classList.remove("voiceline-btn--playing", "profile-hotspot--playing");
     activeVoiceBtn = null;
   }
 }
@@ -974,7 +919,11 @@ function playVoiceLine(src, btn, volume = 0.84) {
   if (wasSamePlaying) return;
 
   activeVoiceBtn = btn;
-  btn.classList.add("voiceline-btn--playing");
+  if (btn.classList.contains("profile-hotspot")) {
+    btn.classList.add("profile-hotspot--playing");
+  } else {
+    btn.classList.add("voiceline-btn--playing");
+  }
   DOM.voiceLinePlayer.src = src;
   DOM.voiceLinePlayer.volume = Math.max(0, Math.min(1, Number(volume) || 0.84));
   DOM.voiceLinePlayer.onended = () => stopVoiceLine();
@@ -1021,11 +970,21 @@ function renderProfiles() {
       ? `background-image: url('${player.portrait}'); background-size: cover; background-position: center top;`
       : `background-position: ${player.avatarPos};`;
 
+    const hotspotMarkup = player.secretHotspot
+      ? `
+        <svg class="profile-hotspot-map" viewBox="${player.secretHotspot.viewBox}" preserveAspectRatio="xMidYMin slice">
+          <g class="profile-hotspot" data-secret-sound="${player.secretHotspot.sound}" data-secret-volume="${player.secretHotspot.volume ?? 1}" tabindex="0" role="button" aria-label="${player.secretHotspot.ariaLabel || "Play secret sound"}">
+            <polygon class="profile-hotspot__shape" points="${player.secretHotspot.points}" />
+          </g>
+        </svg>
+      `
+      : "";
+
     const voiceMarkup = player.voiceMuted
       ? `
         <div class="voiceline-box">
           <div class="voiceline-box__head">${shieldIcon}<span>PLAYERKI TALENT LINE</span></div>
-          <button class="voiceline-btn voiceline-btn--muted" type="button" disabled>
+          <button class="voiceline-btn voiceline-btn--muted" type="button" ${player.voiceLine ? `data-voice="${player.voiceLine}" data-volume="${player.voiceVolume ?? 0.85}"` : "disabled"}>
             <span class="voiceline-btn__icon">${mutedIcon}</span>
             <span class="voiceline-btn__all">MUTED</span>
           </button>
@@ -1045,6 +1004,7 @@ function renderProfiles() {
       <div class="profile-words" aria-hidden="true">${wordsMarkup}</div>
       <article class="profile-card">
         <div class="profile-card__visual" style="${visualStyle}">
+          ${hotspotMarkup}
           <span class="profile-card__index">#0${index + 1}</span>
         </div>
         <div class="profile-card__content">
@@ -1066,6 +1026,20 @@ function renderProfiles() {
       stopVoiceLine();
       openComicWithSmoke(player.id);
     });
+
+    const secretHotspotEl = screen.querySelector("[data-secret-sound]");
+    if (secretHotspotEl) {
+      const triggerSecretSound = () => {
+        playVoiceLine(secretHotspotEl.dataset.secretSound, secretHotspotEl, secretHotspotEl.dataset.secretVolume);
+      };
+      secretHotspotEl.addEventListener("click", triggerSecretSound);
+      secretHotspotEl.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          triggerSecretSound();
+        }
+      });
+    }
 
     const voiceBtn = screen.querySelector("[data-voice]");
     if (voiceBtn) {
@@ -1100,8 +1074,6 @@ let activeComicPlayer = null;
 let activeComicPage = 0;
 
 function openComicWithSmoke(playerId) {
-  clearNostalgiaTimer();
-  hideNostalgiaPopup();
   playSmokeTransition(() => openComicModal(playerId));
 }
 
@@ -1111,8 +1083,6 @@ function openComicModal(playerId) {
 
   activeComicPlayer = player;
   activeComicPage = 0;
-  clearNostalgiaTimer();
-  hideNostalgiaPopup();
 
   DOM.comicTitle.textContent = `${player.name.toUpperCase()} — STORY`;
   renderComicPage(0);
@@ -1123,9 +1093,6 @@ function openComicModal(playerId) {
 function closeComicModal() {
   DOM.comicModal.classList.remove("comic-modal--open");
   DOM.comicModal.setAttribute("aria-hidden", "true");
-  if (currentView === "home" && visibleProfileId) {
-    scheduleNostalgiaPopup();
-  }
 }
 
 function stepComicPage(delta) {

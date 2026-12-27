@@ -25,7 +25,7 @@ body {
   color: var(--text);
   background:
     linear-gradient(180deg, rgba(3, 5, 14, 0.32), rgba(3, 5, 14, 0.56)),
-    url("./back.jpg") center top / cover fixed no-repeat,
+    url("./back.jpeg") center top / cover fixed no-repeat,
     #05060d;
 }
 
@@ -680,7 +680,7 @@ body.is-home .home-view { display: block; }
 .profile-card__visual {
   position: relative;
   border-right: 3px solid var(--edge);
-  background-image: url("./back.jpg");
+  background-image: url("./back.jpeg");
   background-repeat: no-repeat;
   background-size: auto 150%;
 }
@@ -688,6 +688,7 @@ body.is-home .home-view { display: block; }
   position: absolute;
   top: 16px;
   left: 16px;
+  z-index: 3;
   padding: 6px 14px;
   font-size: 18px;
   font-weight: 900;
@@ -697,6 +698,35 @@ body.is-home .home-view { display: block; }
   border: 3px solid var(--edge);
   border-radius: 4px;
   box-shadow: 4px 4px 0 var(--edge);
+}
+
+.profile-hotspot-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.profile-hotspot {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+.profile-hotspot__shape {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  transition: stroke 0.15s ease, fill 0.15s ease, filter 0.15s ease;
+}
+.profile-hotspot:hover .profile-hotspot__shape,
+.profile-hotspot:focus-visible .profile-hotspot__shape,
+.profile-hotspot--playing .profile-hotspot__shape {
+  stroke: #fff;
+  fill: rgba(138, 79, 214, 0.22);
+  filter: drop-shadow(0 0 8px rgba(138, 79, 214, 0.95));
 }
 
 .profile-card__content {
@@ -841,8 +871,22 @@ body.is-home .home-view { display: block; }
   cursor: not-allowed;
   opacity: 0.72;
 }
+.voiceline-btn--muted:not(:disabled) {
+  cursor: pointer;
+}
+.voiceline-btn--muted:not(:disabled):hover,
+.voiceline-btn--muted.voiceline-btn--playing {
+  opacity: 1;
+  background: rgba(226, 75, 75, 0.18);
+}
 .voiceline-btn--muted .voiceline-btn__icon {
   background: rgba(226, 75, 75, 0.22);
+}
+.voiceline-btn--muted:not(:disabled):hover .voiceline-btn__icon,
+.voiceline-btn--muted.voiceline-btn--playing .voiceline-btn__icon {
+  background: var(--dire);
+  color: #fff;
+}
   color: var(--dire);
 }
 .voiceline-btn--muted .voiceline-btn__all {
@@ -1083,81 +1127,6 @@ body.is-home .home-view { display: block; }
   display: block;
   width: 100%;
   height: 100%;
-}
-
-/* ---------- Nostalgia Batman popup on profiles ---------- */
-.nostalgia-popup {
-  position: fixed;
-  right: 26px;
-  bottom: 0;
-  z-index: 65;
-  transform: translateY(120%);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.42s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.28s ease;
-}
-.nostalgia-popup--visible {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-.nostalgia-popup__btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-.nostalgia-popup__btn:hover .nostalgia-bubble {
-  transform: translateY(-4px) scale(1.03);
-}
-.nostalgia-bubble {
-  position: relative;
-  width: 280px;
-  height: 162px;
-  margin-right: 18px;
-  margin-bottom: -18px;
-  transition: transform 0.16s ease;
-}
-.nostalgia-bubble__svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.nostalgia-bubble__text {
-  position: absolute;
-  inset: 14% 12% 28% 10%;
-  display: grid;
-  place-items: center;
-  font-family: "Caveat", "Comic Sans MS", cursive;
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 0.5px;
-  color: #0b0c14;
-  text-align: center;
-  transform: rotate(-3deg);
-  pointer-events: none;
-}
-.nostalgia-batman {
-  width: 132px;
-  height: 132px;
-  overflow: hidden;
-  border: 3px solid var(--edge);
-  border-bottom: 0;
-  border-radius: 10px 10px 0 0;
-  box-shadow: 6px 0 0 var(--edge);
-  background: #10162c;
-}
-.nostalgia-batman img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(3.1);
-  transform-origin: 34% 20%;
 }
 
 /* ---------- Player story comic reader modal ---------- */

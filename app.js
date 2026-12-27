@@ -395,6 +395,7 @@ const HEROES = HERO_SLUGS.map((slug) => ({
 
 const DOM = {
   brandHomeBtn: document.querySelector("#brandHomeBtn"),
+  topbarTabs: document.querySelector(".tabs"),
   draftsTabBtn: document.querySelector("#draftsTabBtn"),
   draftsView: document.querySelector("#draftsView"),
   homeView: document.querySelector("#homeView"),
@@ -475,7 +476,7 @@ function setup() {
 function createInitialState() {
   const sequence = BASE_SEQUENCE.map((step, index) => ({
     ...step,
-    baseTime: step.kind === "ban" && index < 4 ? 15 : 30,
+    baseTime: 16,
     number: index + 1
   }));
 
@@ -663,6 +664,15 @@ function setView(view) {
   document.body.classList.remove("header-visible");
   DOM.draftsTabBtn.classList.toggle("tab--active", !isHome);
   DOM.homeView.setAttribute("aria-hidden", String(!isHome));
+  if (DOM.batmanRadio) {
+    if (!isHome && DOM.topbarTabs && DOM.draftsTabBtn) {
+      DOM.topbarTabs.insertBefore(DOM.batmanRadio, DOM.draftsTabBtn);
+      DOM.batmanRadio.classList.add("batman-radio--in-header");
+    } else if (isHome && DOM.batmanRadio.parentElement !== document.body) {
+      document.body.insertBefore(DOM.batmanRadio, DOM.achToastStack || null);
+      DOM.batmanRadio.classList.remove("batman-radio--in-header");
+    }
+  }
   if (!isHome) {
     stopVoiceLine();
     closeVideoModal();
@@ -1870,7 +1880,7 @@ function renderActionSummary() {
 
   DOM.currentActionHint.textContent = isComplete
     ? "All 24 actions complete"
-    : currentStep.baseTime === 15
+    : currentStep.number <= 4
       ? "Opening ban phase"
       : currentStep.kind === "ban"
         ? "Standard ban phase"

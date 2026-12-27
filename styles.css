@@ -117,7 +117,7 @@ button { font-family: inherit; font-weight: 700; }
   object-position: center;
 }
 .crop--logo { width: 42px; height: 42px; border-radius: 6px; }
-.crop--avatar { width: 56px; height: 56px; border-radius: 6px; }
+.crop--avatar { width: 78px; height: 78px; border-radius: 6px; }
 .crop--empty { display: grid; place-items: center; color: var(--muted); font-size: 34px; }
 
 .tabs {
@@ -125,7 +125,7 @@ button { font-family: inherit; font-weight: 700; }
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 .tab {
   padding: 9px 24px;
@@ -181,12 +181,13 @@ button { font-family: inherit; font-weight: 700; }
 .player--opponent .player__tag { color: var(--dire); }
 .player__nick { font-size: 24px; color: #fff; }
 
-.clock { text-align: center; min-width: 300px; }
+.clock { text-align: center; min-width: 340px; }
 .clock__action { display: block; font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: 3px; }
 .clock__time { display: block; font-size: 48px; line-height: 1; font-weight: 900; color: #fff; }
 .clock__mode { font-size: 14px; color: var(--muted); }
-.clock__reserves { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 4px; font-size: 14px; color: var(--muted); }
-.reserve b { font-size: 17px; }
+.clock__reserves { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 6px; font-size: 15px; color: var(--muted); }
+.reserve { font-size: 18px; font-weight: 900; letter-spacing: 1px; }
+.reserve b { font-size: 26px; font-weight: 900; }
 .reserve--radiant b { color: var(--radiant); }
 .reserve--dire b { color: var(--dire); }
 
@@ -534,7 +535,7 @@ body.is-home .home-view { display: block; }
 }
 
 .batman-zone { cursor: pointer; outline: none; }
-.batman-zone--decor { cursor: default; }
+.batman-zone--decor { cursor: pointer; }
 .batman-zone__shape {
   fill: transparent;
   stroke: transparent;
@@ -1388,10 +1389,42 @@ body.is-home .home-view { display: block; }
   accent-color: var(--violet);
   cursor: pointer;
 }
-body:not(.is-home) .batman-radio {
-  bottom: 10px;
-  left: 14px;
-  padding: 6px 10px;
+.batman-radio--in-header {
+  position: static;
+  left: auto;
+  bottom: auto;
+  z-index: auto;
+  gap: 3px;
+  padding: 5px 10px 4px;
+  box-shadow: 4px 4px 0 var(--edge);
+}
+.batman-radio--in-header .batman-radio__row {
+  gap: 8px;
+}
+.batman-radio--in-header .batman-radio__badge {
+  width: 24px;
+  height: 14px;
+}
+.batman-radio--in-header .batman-radio__tag {
+  display: none;
+}
+.batman-radio--in-header .batman-radio__meta {
+  min-width: 112px;
+  max-width: 150px;
+}
+.batman-radio--in-header .batman-radio__title {
+  font-size: 12px;
+}
+.batman-radio--in-header .batman-radio__btn {
+  width: 26px;
+  height: 24px;
+  font-size: 11px;
+}
+.batman-radio--in-header .batman-radio__vol {
+  width: 54px;
+}
+.batman-radio--in-header .batman-radio__seek-wrap {
+  height: 7px;
 }
 
 /* ---------- Secret Achievements HUD & Toast Popups ---------- */

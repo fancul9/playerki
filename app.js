@@ -436,6 +436,7 @@ const DOM = {
   achList: document.querySelector("#achList"),
   achResetBtn: document.querySelector("#achResetBtn"),
   achToastStack: document.querySelector("#achToastStack"),
+  fsHint: document.querySelector("#fsHint"),
   currentActionLabel: document.querySelector("#currentActionLabel"),
   currentActionHint: document.querySelector("#currentActionHint"),
   mainClock: document.querySelector("#mainClock"),
@@ -625,15 +626,8 @@ function bindEvents() {
   });
 
   DOM.pauseBtn.addEventListener("click", () => {
-    if (!state.started) {
-      state.started = true;
-      state.running = true;
-    } else {
-      state.running = !state.running;
-    }
-    lastTick = performance.now();
-    renderActionSummary();
-    renderControls();
+    toggleDraftRunning();
+    DOM.pauseBtn.blur();
   });
 
   DOM.undoBtn.addEventListener("click", undoLastAction);
@@ -1284,7 +1278,7 @@ let radioLoadToken = 0;
 let radioIsSeeking = false;
 let radioUserStopped = false;
 
-const RADIO_MASTER_GAIN = 0.70;
+const RADIO_MASTER_GAIN = 0.5;
 
 function syncBatmanRadioVolume() {
   const base = (DOM.radioVolume ? Number(DOM.radioVolume.value) : 0.16) * RADIO_MASTER_GAIN;
@@ -1578,6 +1572,40 @@ function resetAchievements() {
 
 renderAchievementsHud();
 
+function showFullscreenStartupHint() {
+  if (!DOM.fsHint) return;
+  const alreadyFullscreen = Boolean(document.fullscreenElement) ||
+    (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2);
+  if (alreadyFullscreen) {
+    DOM.fsHint.remove();
+    return;
+  }
+
+  let dismissed = false;
+  const hideHint = () => {
+    if (dismissed || !DOM.fsHint) return;
+    dismissed = true;
+    DOM.fsHint.classList.remove("fs-hint--visible");
+    window.setTimeout(() => {
+      if (DOM.fsHint) DOM.fsHint.remove();
+    }, 850);
+  };
+
+  window.requestAnimationFrame(() => {
+    if (DOM.fsHint && !dismissed) {
+      DOM.fsHint.classList.add("fs-hint--visible");
+    }
+  });
+
+  window.setTimeout(hideHint, 6000);
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "F11") hideHint();
+  }, { once: true });
+  document.addEventListener("fullscreenchange", hideHint, { once: true });
+}
+
+showFullscreenStartupHint();
+
 const comicImageCache = new Map();
 let comicRenderToken = 0;
 
@@ -1788,6 +1816,21 @@ function scrollToPlayerProfile(playerId) {
   }, 2200);
 }
 
+function toggleDraftRunning() {
+  if (!getCurrentStep()) {
+    return;
+  }
+  if (!state.started) {
+    state.started = true;
+    state.running = true;
+  } else {
+    state.running = !state.running;
+  }
+  lastTick = performance.now();
+  renderActionSummary();
+  renderControls();
+}
+
 function handleGlobalSearchKeydown(event) {
   if (currentView !== "drafts") {
     return;
@@ -1798,7 +1841,7 @@ function handleGlobalSearchKeydown(event) {
   }
 
   const target = event.target;
-  if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+  if (target && ((target.tagName === "INPUT" && target.type !== "range") || target.tagName === "TEXTAREA" || target.isContentEditable)) {
     return;
   }
 
@@ -1818,10 +1861,21 @@ function handleGlobalSearchKeydown(event) {
     return;
   }
 
-  if (event.key.length === 1 && /^[a-zA-Z0-9 '\-]$/.test(event.key)) {
-    if (event.key === " " && !searchQuery) {
+  if ((event.code === "Space" || event.key === " ") && !searchQuery) {
+    if (
+      (DOM.videoModal && DOM.videoModal.classList.contains("video-modal--open")) ||
+      (DOM.comicModal && DOM.comicModal.classList.contains("comic-modal--open"))
+    ) {
       return;
     }
+    event.preventDefault();
+    if (!event.repeat) {
+      toggleDraftRunning();
+    }
+    return;
+  }
+
+  if (event.key.length === 1 && /^[a-zA-Z0-9 '\-]$/.test(event.key)) {
     event.preventDefault();
     if (searchQuery.length < 24) {
       updateSearchQuery(searchQuery + event.key);
